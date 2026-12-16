@@ -13,7 +13,7 @@ Kantor 3D di browser untuk semua sesi Claude Code di komputermu. Tiap sesi jadi 
 - **Chat per sesi,** lengkap dengan riwayatnya. Mode kilat mengirim pesanmu apa adanya.
 - **Lead dan fork.** Sesi yang punya fork mendapat ruang tim sendiri. Fork dihubungi lewat Lead-nya.
 - **Perlu jawabanmu.** Pertanyaan dan dialog izin dari semua sesi terkumpul di satu daftar, dengan tombol untuk membuka sesinya.
-- **Kantor yang hidup.** Pegawai lapor ke ruang CEO, dua Lead yang saling berkirim pesan bertemu di ruang rapat, ada satpam, barista, resepsionis, dan tamu.
+- **Kantor yang hidup.** Pegawai lapor ke ruang CEO, dua Lead yang saling berkirim pesan bertemu di ruang rapat, ada satpam, barista, cleaning service, resepsionis, dan tamu.
 - **Catatan bersama** yang merangkum pekerjaan tiap sesi, supaya sesi lain paham konteksnya.
 - Gambar dan berkas di chat bisa diklik. Ada tema terang dan gelap.
 

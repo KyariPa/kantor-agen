@@ -78,7 +78,7 @@ Lantai 24 x 16 m, kamera isometrik ortografis. `RUANG_TETAP` berisi ruang yang s
 
 Tiap sesi hidup punya satu karakter. Yang bekerja atau bertanya duduk di mejanya. Yang menunggu atau diam **standby** di pantri atau Open Space, dan sesekali mengecek R. Server atau ke toilet. Sesi baru masuk lewat pintu lobi. Saat ada laporan ke CEO, pengirimnya berjalan ke R. CEO.
 
-Figuran (resepsionis, satpam, barista, tamu, pegawai lalu-lalang) bukan sesi dan tidak memengaruhi data. Jumlahnya diatur di `FIGURAN`.
+Figuran (resepsionis, satpam, barista, cleaning service, tamu, pegawai lalu-lalang) bukan sesi dan tidak memengaruhi data. Jumlahnya diatur di `FIGURAN`.
 
 - Peta jalan berupa kotak 15 cm dari semua penghalang. Rute dihitung dengan A* ruang dan waktu terhadap rute orang lain, jadi tidak ada yang bertabrakan.
 - Kegiatan tiap orang ditulis sebagai fungsi generator (`function*`). Menambah kebiasaan berarti menambah satu cerita.
@@ -91,7 +91,7 @@ Figuran (resepsionis, satpam, barista, tamu, pegawai lalu-lalang) bukan sesi dan
 3. Taruh di `model/`, lalu tambah satu baris di `DAFTAR` (`karakter3d.js`).
 4. Kegiatannya ditambahkan di `hidup.js`, dan namanya di `NPC` (`overhead.js`).
 
-Tempat untuk **cleaning service** sudah siap. Karakternya muncul kalau ada `model/kantor_cleaning.glb` dengan klip `idle`, `jalan_pel`, `ngepel`, dan mesh bernama `pel`. Selama berkas itu tidak ada, satu baris 404 di konsol browser adalah hal normal.
+Contoh yang lengkap: **cleaning service** (`model/kantor_cleaning.glb`, klip `idle`, `jalan_pel`, `ngepel`, mesh `pel` yang hanya tampil saat dipakai). Ceritanya `hidupCleaning` di `hidup.js`: memilih titik yang terlihat dari kamera, menghadap sisi kosong, dan tidak berhenti di pintu.
 
 ### Menambah perabot
 

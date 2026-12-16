@@ -19,7 +19,7 @@ const DAFTAR = [
   // klip = klip khusus selain 'duduk'; benda = mesh di GLB yang hanya dipakai klip itu
   { id: 'satpam', berkas: 'model/kantor_satpam.glb', tengadah: 0.24, berdiri: { x: 13.95, z: 14.9, putar: HADAP_KAMERA } },                                              // Lobi, di samping pintu masuk
   { id: 'barista', berkas: 'model/kantor_barista.glb', klip: 'saji', benda: 'nampan', berdiri: { x: 4.75, z: 1.1, putar: HADAP_KAMERA } },              // Pantri, di samping mesin kopi, membawa nampan kopi
-  // cleaning service (aktif kalau model/kantor_cleaning.glb ada): keliling mengepel (hidup.js hidupCleaning); pel = mesh `pel` di GLB
+  // cleaning service: keliling mengepel (hidup.js hidupCleaning); pel = mesh `pel` di GLB
   { id: 'cleaning', berkas: 'model/kantor_cleaning.glb', klip: 'ngepel', benda: 'pel', berdiri: { x: 5.25, z: 7.2, putar: HADAP_KAMERA } },
 ];
 
