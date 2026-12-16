@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.glb binary
+*.png binary
+*.jpg binary
+# sidik SHA-256 dikunci di pasang.py: jangan ubah akhir barisnya
+vendor/** -text

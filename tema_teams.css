@@ -1,0 +1,225 @@
+/* =====================================================================================================================
+   TEMA TEAMS untuk SEMUA UI Kantor Agen.
+   Meniru tata letak Microsoft Teams (versi baru, terang), dibuat ulang tanpa aset Microsoft:
+     bilah atas abu muda 48 px (waffle, nama aplikasi, kotak cari di tengah, avatar), rel aplikasi kiri 68 px (ikon + teks, garis ungu
+     di kiri tombol aktif), panel daftar 340 px (#f5f5f5) bergaya daftar chat (avatar bulat berinisial + titik kehadiran), aksen ungu #5b5fc7,
+     huruf Segoe UI. Chat Master sudah bergaya Teams (master_gaya.css); di sini hanya diselaraskan warnanya.
+   Dimuat SESUDAH master_gaya.css supaya menang.
+   ===================================================================================================================== */
+:root { --tm-ungu: #5b5fc7; --tm-ungu2: #4f52b2; --tm-ungu3: #444791; --tm-ungu-muda: #e8ebfa; --tm-latar: #f5f5f5; --tm-rel: #ebebeb; --tm-garis: #e0e0e0;
+  --tm-teks: #242424; --tm-teks2: #616161; --tm-teks3: #8a8886; --tm-font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --tm-siap: #6bb700; --tm-pergi: #ffaa44; --tm-sibuk: #c4314b; --tm-mati: #8a8886;
+  /* variabel kulit lama (master_gaya.css) diarahkan ke palet Teams */
+  --of-biru: #5b5fc7; --of-biru2: #4f52b2; --of-biru-muda: #e8ebfa; --of-navy: #424242; --of-navy2: #616161; --serif: var(--tm-font); --chat: var(--tm-font); --teks3: #8a8886; }
+html, body { margin: 0; height: 100% !important; overflow: hidden !important; background: var(--tm-latar) !important; color: var(--tm-teks); font-family: var(--tm-font) !important; }
+button { font-family: var(--tm-font); }
+
+/* ---------- bilah atas ---------- */
+#atas { position: fixed; left: 0; right: 0; top: 0; height: 48px; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 0 16px 0 0;
+  background: var(--tm-rel); border-bottom: 1px solid var(--tm-garis); }
+#atas .waffle { width: 68px; height: 48px; display: grid; place-items: center; color: var(--tm-teks2); flex: none; }
+#atas .waffle svg { width: 18px; height: 18px; }
+#atas .merek { display: flex; align-items: center; gap: 8px; font: 600 14px/1 var(--tm-font); color: var(--tm-teks); white-space: nowrap; }
+#atas .merek i { width: 22px; height: 22px; border-radius: 5px; background: var(--tm-ungu); display: grid; place-items: center; color: #fff; font: 700 12px/1 var(--tm-font); font-style: normal; }
+#atas .cari { flex: 1; display: flex; justify-content: center; min-width: 0; }
+#atas .cari label { position: relative; width: min(560px, 100%); }
+#atas .cari svg { position: absolute; left: 10px; top: 50%; width: 14px; height: 14px; margin-top: -7px; color: var(--tm-teks2); pointer-events: none; }
+#cari { width: 100%; box-sizing: border-box; height: 32px; padding: 0 12px 0 32px; border: 1px solid transparent; border-radius: 4px; background: #fff;
+  font: 400 14px/1 var(--tm-font); color: var(--tm-teks); outline: none; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+#cari:focus { border-color: var(--tm-garis); border-bottom: 2px solid var(--tm-ungu); }
+#cari::placeholder { color: var(--tm-teks2); }
+#atas .kanan { display: flex; align-items: center; gap: 12px; flex: none; }
+#atas .ringkas { font: 400 12px/1 var(--tm-font); color: var(--tm-teks2); white-space: nowrap; }
+#atas .avaSaya { width: 32px; height: 32px; border-radius: 50%; background: var(--tm-ungu); color: #fff; display: grid; place-items: center; font: 600 12px/1 var(--tm-font); position: relative; }
+#atas .avaSaya::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 50%; background: var(--tm-siap); border: 2px solid var(--tm-rel); }
+
+/* ---------- rel aplikasi kiri ---------- */
+#rel { position: fixed; left: 0; top: 48px; bottom: 0; width: 68px; z-index: 20; display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 6px;
+  background: var(--tm-rel); border-right: 1px solid var(--tm-garis); box-sizing: border-box; }
+#rel button { position: relative; width: 62px; height: 56px; border: 0; border-radius: 6px; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font: 400 10.5px/1.1 var(--tm-font); color: var(--tm-teks2); cursor: pointer; padding: 0; }
+#rel button svg { width: 22px; height: 22px; }
+#rel button:hover { background: rgba(0,0,0,.05); color: var(--tm-ungu); }
+#rel button.on, #rel button[aria-pressed="true"] { color: var(--tm-ungu); font-weight: 600; }
+#rel button.on::before, #rel button[aria-pressed="true"]::before { content: ""; position: absolute; left: -3px; top: 14px; bottom: 14px; width: 3px; border-radius: 2px; background: var(--tm-ungu); }
+#rel .spasi { flex: 1; }
+#rel #rAktivitas .bdg:empty { display: none; }
+#rel #bMaster.baru::after { content: ""; position: absolute; top: 8px; right: 16px; width: 9px; height: 9px; border-radius: 50%; background: var(--tm-sibuk); border: 2px solid var(--tm-rel); }
+#rel .bdg { position: absolute; top: 6px; right: 12px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; background: var(--tm-sibuk); color: #fff; font: 700 10px/16px var(--tm-font); }
+#rel .bdg:empty { display: none; }
+
+/* ---------- panel daftar (Sesi / Catatan) ---------- */
+#panelSesi { position: fixed; left: 68px; top: 48px; bottom: 0; width: 340px; z-index: 15; display: flex; flex-direction: column; box-sizing: border-box;
+  background: var(--tm-latar); border-right: 1px solid var(--tm-garis); }
+body:not(.panelBuka) #panelSesi { display: none; }
+#panelSesi header { padding: 16px 16px 8px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+#panelSesi header h1 { margin: 0; font: 700 18px/1.2 var(--tm-font); color: var(--tm-teks); }
+#panelSesi header p { margin: 0; flex-basis: 100%; font: 400 12px/1.3 var(--tm-font); color: var(--tm-teks2); }
+#panelSesi main { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 8px 16px; }
+#panelSesi .grupJudul { margin: 12px 8px 4px; font: 600 12px/1.2 var(--tm-font); color: var(--tm-teks2); }
+.itm { display: flex; gap: 10px; padding: 8px; border-radius: 6px; cursor: pointer; }
+.itm:hover { background: rgba(0,0,0,.045); }
+.itm.buka { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+.ava { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 600 12px/1 var(--tm-font); color: #fff; background: hsl(var(--h, 240) 40% 50%); }
+.ava.kecil { width: 24px; height: 24px; font-size: 10px; }
+.ava i { position: absolute; right: -2px; bottom: -2px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--tm-latar); background: var(--tm-mati); box-sizing: content-box; }
+.itm.buka .ava i { border-color: #fff; }
+.ava i.jalan { background: var(--tm-siap); } .ava i.menunggu { background: var(--tm-pergi); } .ava i.diam { background: #fff; box-shadow: inset 0 0 0 2px var(--tm-mati); }
+.itm .isiItm { flex: 1; min-width: 0; }
+.itm .b1 { display: flex; align-items: baseline; gap: 6px; }
+.itm .b1 b { flex: 1; min-width: 0; font: 600 14px/1.3 var(--tm-font); color: var(--tm-teks); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.itm .bRinci { flex: none; width: 22px; height: 22px; margin: -4px -2px -4px 0; border: 0; border-radius: 4px; background: none; color: var(--tm-teks2); cursor: pointer; display: grid; place-items: center; opacity: 0; }
+.itm:hover .bRinci, .itm.buka .bRinci { opacity: 1; } .itm .bRinci:hover { background: rgba(0,0,0,.07); color: var(--tm-ungu); } .itm.buka .bRinci svg { transform: rotate(180deg); }
+.itm .b1 time { flex: none; font: 400 11.5px/1 var(--tm-font); color: var(--tm-teks2); }
+.itm .pra { font: 400 12.5px/1.35 var(--tm-font); color: var(--tm-teks2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.itm.buka .pra { white-space: normal; }
+.itm .tim { display: flex; flex-direction: column; margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--tm-garis); }
+.itm .timJudul { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 2px; font: 400 11px/1.5 var(--tm-font); color: var(--tm-teks2); }
+.itm .tim .ang { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 8px; height: 30px; font: 400 12.5px/1.2 var(--tm-font); color: var(--tm-teks); }
+.itm .tim .ang .ava { width: 22px; height: 22px; font-size: 9px; } .itm .tim .ang .ava i { width: 7px; height: 7px; }
+.itm .angNama { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.itm .angSt { font-size: 11px; color: var(--tm-teks2); } .itm .angSt.s0 { color: #c4314b; font-weight: 600; } .itm .angSt.s1 { color: #3f7d00; font-weight: 600; }
+html[data-tema="gelap"] .itm .angSt.s0 { color: #ff8a9a; } html[data-tema="gelap"] .itm .angSt.s1 { color: #9bd64a; }
+.itm .timLipat { align-self: flex-start; margin: 2px 0 0 26px; padding: 3px 6px; border: 0; border-radius: 4px; background: transparent; color: var(--tm-ungu); font: 400 12px/1.3 var(--tm-font); cursor: pointer; }
+.itm .timLipat:hover { background: var(--tm-ungu-muda); } .itm .timLipat:focus-visible { outline: 2px solid var(--tm-ungu); }
+.itm .rinci { display: none; margin-top: 6px; }
+.itm.buka .rinci { display: block; }
+.itm .rinci p { margin: 3px 0; font: 400 12px/1.4 var(--tm-font); color: var(--tm-teks2); }
+.itm .rinci p b { color: var(--tm-teks); font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 4px; margin: 4px 4px 0 0; padding: 1px 8px; border-radius: 99px; font: 600 11px/18px var(--tm-font); }
+.chip.jalan { background: #e7f4d9; color: #3b6e00; } .chip.menunggu { background: #fff4ce; color: #8a5300; } .chip.diam { background: #eeeeee; color: #616161; } .chip.master { background: var(--tm-ungu-muda); color: var(--tm-ungu3); }
+.anak { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+.anak .sub { display: flex; align-items: center; gap: 8px; font: 400 12px/1.3 var(--tm-font); color: var(--tm-teks2); }
+.anak .sub b { color: var(--tm-teks); font-weight: 600; }
+#panelSesi pre { white-space: pre-wrap; margin: 0 8px; font: 12px/1.5 Consolas, monospace; background: #fff; border: 1px solid var(--tm-garis); border-radius: 6px; padding: 12px; color: var(--tm-teks); }
+.kosong { color: var(--tm-teks2); font: 400 13px/1.4 var(--tm-font); padding: 8px; }
+/* "Perlu jawabanmu" = spanduk kuning ala Teams di atas daftar */
+#perluWadah { padding: 0 8px; }
+#perluWadah #perlu { position: static !important; transform: none !important; width: auto !important; margin: 0 0 6px; border-radius: 6px !important; background: #fff4ce !important;
+  border: 1px solid #f9e2a6 !important; border-left: 3px solid var(--tm-pergi) !important; box-shadow: none !important; }
+#perlu .pkep { font: 600 13px/1.2 var(--tm-font) !important; color: var(--tm-teks) !important; }
+
+/* ---------- dunia 3D: mengisi sisa layar di kanan rel/panel ---------- */
+#dunia { position: fixed; left: 68px; top: 48px; right: 0; bottom: 0; z-index: 0; }
+body.panelBuka #dunia { left: 408px; }
+#dunia canvas { display: block; }
+.lapisLabel { position: absolute; inset: 0; pointer-events: none; }
+/* tombol mengambang di pojok dunia (ala bilah alat rapat Teams) */
+#alatDunia { position: fixed; right: 16px; top: 60px; z-index: 12; display: flex; gap: 2px; padding: 4px; background: #fff; border: 1px solid var(--tm-garis); border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+#alatDunia button { border: 0; background: none; border-radius: 4px; padding: 6px 10px; font: 400 12.5px/1 var(--tm-font); color: var(--tm-teks); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+#alatDunia button svg { width: 16px; height: 16px; color: var(--tm-teks2); }
+#alatDunia button:hover { background: rgba(0,0,0,.05); color: var(--tm-ungu); }
+#alatDunia button:hover svg { color: var(--tm-ungu); }
+
+/* ---------- Chat Master MENYATU ala Teams: bukan jendela kedua dengan rel + bilah
+   judul sendiri, tapi mengisi area kanan rel: daftar chat (.mkiri) = kolom panel 340 px, percakapan = area utama. Rel & bilah judul
+   jendela disembunyikan; menu (Mulai ulang / Percakapan baru) dipindah ke pojok kepala percakapan. ---------- */
+#master { position: fixed !important; z-index: 16; }
+body.modeChat #master { left: 68px !important; top: 48px !important; right: 0 !important; bottom: 0 !important; width: auto !important; height: auto !important;
+  min-width: 0 !important; min-height: 0 !important; max-width: none !important; max-height: none !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important; animation: none !important; }
+body.modeChat #master .mjudul, body.modeChat #master .mrel, body.modeChat #master .mrz { display: none !important; }
+body.modeChat #master .mkiri { width: 340px !important; box-sizing: border-box; }
+body.modeChat #master #mSesi { padding: 16px 8px !important; }
+body.modeChat #dunia, body.modeChat #alatDunia { visibility: hidden; }
+#master .mkanan { position: relative; }
+#master .mkanan > #mMenu { position: absolute; right: 12px; top: 10px; z-index: 3; }
+#master .mkanan > #mMenu .mmenub { width: 32px; height: 32px; border: 0; border-radius: 4px; background: transparent; color: var(--tm-teks2); font-size: 18px; cursor: pointer; }
+#master .mkanan > #mMenu .mmenub:hover { background: rgba(0,0,0,.06); color: var(--tm-ungu); }
+#master .mkanan > #mMenu .mmenul { right: 0; left: auto; }
+
+/* ---------- AKTIVITAS: riwayat pemberitahuan ala Teams ---------- */
+.aktAlat { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 8px 6px; }
+.aktSaring { border: 1px solid var(--tm-garis); background: #fff; border-radius: 99px; padding: 3px 10px; font: 400 12px/1.3 var(--tm-font); color: var(--tm-teks2); cursor: pointer; }
+.aktSaring:hover { border-color: var(--tm-ungu); color: var(--tm-ungu); }
+.aktSaring.on { background: var(--tm-ungu); border-color: var(--tm-ungu); color: #fff; }
+.aktSemuaBaca { margin-left: auto; border: 0; background: none; font: 600 12px/1.3 var(--tm-font); color: var(--tm-ungu); cursor: pointer; padding: 3px 4px; }
+.aktSemuaBaca:disabled { color: var(--tm-teks3); cursor: default; }
+.akt { position: relative; display: flex; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 6px; cursor: pointer; }
+.akt:hover { background: rgba(0,0,0,.045); }
+.akt.belum::before { content: ""; position: absolute; left: 4px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--tm-ungu); }
+.aktIk { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--w); background: color-mix(in srgb, var(--w) 13%, #fff); }
+.aktIk svg { width: 18px; height: 18px; }
+.aktIsi { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.aktIsi .b1 { display: flex; align-items: baseline; gap: 6px; }
+.aktIsi .b1 b { flex: 1; min-width: 0; font: 400 13.5px/1.3 var(--tm-font); color: var(--tm-teks); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.akt.belum .aktIsi .b1 b { font-weight: 700; }
+.aktIsi .b1 time { flex: none; font: 400 11.5px/1 var(--tm-font); color: var(--tm-teks2); }
+.aktTeks { font: 400 12.5px/1.35 var(--tm-font); color: var(--tm-teks2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- AVATAR GAMBAR per sesi (avatar.json): foto bulat menutupi inisial, titik kehadiran tetap di atasnya ---------- */
+.ava.foto, .mav2.foto { color: transparent; background: #e0e0e0; overflow: visible; }
+.ava .fotoAva, .mav2 .fotoAva { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.ava i, .mav2 i { z-index: 1; }
+
+/* ---------- THUMBNAIL GAMBAR di chat + lightbox (jalur gambar lokal di pesan) ---------- */
+.thumbGbr { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
+.thumbGbr .thumb { padding: 0; border: 1px solid var(--tm-garis); border-radius: 6px; background: #fff; cursor: zoom-in; overflow: hidden; line-height: 0; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.thumbGbr .thumb:hover { border-color: var(--tm-ungu); box-shadow: 0 2px 8px rgba(91,95,199,.25); }
+.thumbGbr .thumb img { max-width: 220px; max-height: 140px; display: block; object-fit: contain; }
+#lightbox { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; background: rgba(20,20,24,.78); }
+#lightbox.buka { display: flex; }
+#lightbox .lbIsi { max-width: 92vw; max-height: 92vh; display: flex; flex-direction: column; gap: 8px; }
+#lightbox img { max-width: 92vw; max-height: calc(92vh - 52px); object-fit: contain; border-radius: 6px; background: #fff; box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+#lightbox .lbBawah { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 6px; padding: 6px 8px; font: 400 12px/1.3 var(--tm-font); color: var(--tm-teks2); }
+#lightbox .lbJalur { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#lightbox button { border: 1px solid var(--tm-garis); background: #fff; border-radius: 4px; padding: 4px 10px; font: 600 12px/1.3 var(--tm-font); color: var(--tm-teks); cursor: pointer; }
+#lightbox button:hover { border-color: var(--tm-ungu); color: var(--tm-ungu); }
+#lightbox .lbTutup { font-size: 16px; padding: 2px 9px; }
+.thumbGbr .thumb.memuat { width: 1px; height: 1px; opacity: 0; border: 0; box-shadow: none; pointer-events: none; }
+
+/* ---------- daftar Chat: waktu aktivitas terakhir di kanan kartu (urutan terbaru di atas) ---------- */
+#master #mSesi .msc { display: flex !important; align-items: center; }
+#master #mSesi .msc .mnm { flex: 1; min-width: 0; }
+#master #mSesi .msc .mwkt { flex: none; align-self: flex-start; margin-top: 2px; font: 400 11px/1.2 var(--tm-font); color: var(--tm-teks2); }
+
+/* ---------- tombol "ke pesan terbaru" + badge pesan baru (chat menempel ke bawah) ---------- */
+#bKeBawah { position: absolute; right: 22px; z-index: 4; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--tm-garis); background: #fff; color: var(--tm-teks);
+  display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.18); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .15s, transform .15s; }
+#bKeBawah.tampil { opacity: 1; transform: translateY(0); pointer-events: auto; }
+#bKeBawah:hover { color: var(--tm-ungu); border-color: var(--tm-ungu); }
+#bKeBawah svg { width: 18px; height: 18px; }
+#bKeBawah .bdgBawah { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: var(--tm-sibuk);
+  color: #fff; font: 700 11px/18px var(--tm-font); text-align: center; border: 2px solid var(--tm-latar); }
+html[data-tema="gelap"] #bKeBawah { background: #2e2e2e; border-color: #4a4a4a; color: var(--tm-teks); box-shadow: 0 4px 14px rgba(0,0,0,.6); }
+html[data-tema="gelap"] #bKeBawah .bdgBawah { border-color: #1f1f1f; color: #141414; }
+
+/* ---------- GELEMBUNG CHAT: tombol bulat kanan bawah
+   membuka #master yang sama sebagai jendela kecil; dunia 3D tetap terlihat. Disembunyikan saat chat penuh (body.modeChat). ---------- */
+#bGelembung { position: fixed; right: 20px; bottom: 20px; z-index: 17; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: var(--tm-ungu); color: #fff; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.28); transition: transform .15s, box-shadow .15s; }
+#bGelembung:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.32); }
+#bGelembung:focus-visible, #master .gelAlat button:focus-visible { outline: 2px solid var(--tm-ungu); outline-offset: 3px; }
+#bGelembung .gIsi { position: absolute; inset: 3px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font: 700 14px/1 var(--tm-font); }
+#bGelembung .gIsi img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#bGelembung .gTutup { position: absolute; inset: 14px; width: 28px; height: 28px; display: none; }
+#bGelembung .gSt { position: absolute; right: 1px; bottom: 1px; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--tm-latar); background: var(--tm-mati); }
+#bGelembung .gSt.siap { background: var(--tm-siap); } #bGelembung .gSt.sibuk { background: var(--tm-pergi); }
+#bGelembung .gBdg { position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; border: 2px solid var(--tm-latar); background: var(--tm-sibuk); color: #fff; font: 700 11px/18px var(--tm-font); text-align: center; }
+#bGelembung .gBdg:empty { display: none; }
+body.modeChat #bGelembung { display: none; }
+body.modeGelembung #bGelembung .gIsi, body.modeGelembung #bGelembung .gSt, body.modeGelembung #bGelembung .gBdg { display: none; }
+body.modeGelembung #bGelembung .gTutup { display: block; }
+#master .gelAlat { display: none; }
+body.modeGelembung #master { left: auto !important; top: auto !important; right: 20px !important; bottom: 88px !important; width: min(390px, calc(100vw - 88px)) !important; height: min(580px, calc(100vh - 152px)) !important;
+  min-width: 0 !important; min-height: 0 !important; max-width: none !important; max-height: none !important; border: 1px solid var(--tm-garis) !important; border-radius: 12px !important; overflow: hidden !important;
+  box-shadow: 0 14px 40px rgba(0,0,0,.28) !important; transform-origin: 100% 100%; }
+body.modeGelembung #master .mjudul, body.modeGelembung #master .mrel, body.modeGelembung #master .mrz, body.modeGelembung #master .mkiri, body.modeGelembung #master #mTab { display: none !important; }
+body.modeGelembung #master .mhead { padding: 10px 112px 10px 14px !important; border-bottom: 1px solid var(--tm-garis); }
+body.modeGelembung #master #mLog { padding: 12px !important; }
+body.modeGelembung #master .mkomposer { padding: 6px 10px 10px !important; }
+body.modeGelembung #master .thumbGbr .thumb img { max-width: 180px; }
+body.modeGelembung #master #bKeBawah { right: 14px; }
+body.modeGelembung #master .gelAlat { display: flex; gap: 2px; position: absolute; right: 8px; top: 11px; z-index: 3; }
+#master .gelAlat button { width: 30px; height: 30px; border: 0; border-radius: 4px; background: transparent; color: var(--tm-teks2); cursor: pointer; display: grid; place-items: center; }
+#master .gelAlat button:hover { background: rgba(128,128,128,.16); color: var(--tm-ungu); }
+#master .gelAlat svg { width: 16px; height: 16px; }
+body.modeGelembung #master .mkanan > #mMenu { right: 72px; top: 10px; }
+html[data-tema="gelap"] #bGelembung { background: var(--tm-ungu); color: #141414; box-shadow: 0 6px 18px rgba(0,0,0,.6); }
+html[data-tema="gelap"] #bGelembung .gBdg { color: #141414; }
+html[data-tema="gelap"] body.modeGelembung #master { box-shadow: 0 14px 40px rgba(0,0,0,.7) !important; }
+@media (prefers-reduced-motion: reduce) { #bGelembung { transition: none; } }
+/* jalur file di chat = tautan + tombol salin kecil */
+.mg .berkas a { color: var(--tm-ungu); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; } .mg .berkas a code { color: inherit; }
+.mg .berkas .salinJalur { margin-left: 3px; padding: 2px; border: 0; border-radius: 3px; background: transparent; color: var(--tm-teks2); vertical-align: -2px; cursor: copy; line-height: 0; }
+.mg .berkas .salinJalur:hover { color: var(--tm-ungu); background: var(--tm-ungu-muda); } .mg .berkas .salinJalur:focus-visible, .mg .berkas a:focus-visible { outline: 2px solid var(--tm-ungu); outline-offset: 1px; }

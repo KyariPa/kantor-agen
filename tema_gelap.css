@@ -1,0 +1,105 @@
+/* =====================================================================================================================
+   MODE GELAP Kantor Agen, ala Microsoft Teams dark.
+   Aktif bila <html data-tema="gelap"> (saklar Terang / Gelap / Ikuti sistem di bilah atas, disimpan di localStorage 'kv2Tema').
+   Latar abu gelap bertingkat (bukan hitam pekat), aksen ungu Teams yang dicerahkan (#7f85f5) supaya kontras >= AA di latar gelap.
+   Dimuat SESUDAH master_gaya.css dan tema_teams.css. Hanya berlaku dalam mode gelap; mode terang tidak berubah.
+   ===================================================================================================================== */
+html[data-tema="gelap"], html[data-tema="gelap"] #master {
+  color-scheme: dark;
+  --tm-ungu: #7f85f5; --tm-ungu2: #9299f7; --tm-ungu3: #c5c8fb; --tm-ungu-muda: #3d3e66;
+  --tm-latar: #1f1f1f; --tm-rel: #141414; --tm-garis: #3d3d3d;
+  --tm-teks: #ffffff; --tm-teks2: #d1d1d1; --tm-teks3: #adadad;
+  --tm-siap: #92c353; --tm-pergi: #f8d22a; --tm-sibuk: #e37d80; --tm-mati: #8a8886;
+  --of-biru: #7f85f5; --of-biru2: #9299f7; --of-biru-muda: #3d3e66; --of-navy: #d1d1d1; --of-navy2: #adadad;
+  --panel: #292929; --garis: #3d3d3d; --teks: #ffffff; --teks2: #d1d1d1; --teks3: #adadad; --kayu: #d1d1d1; --kayu2: #ffffff;
+  --gelap-kartu: #292929; --gelap-kartu2: #2e2e2e; --gelap-isi: #333333; --gelap-garis2: #4a4a4a;
+}
+html[data-tema="gelap"] body { background: var(--tm-latar) !important; color: var(--tm-teks); }
+
+/* ---------- bilah atas, rel, panel daftar (tema_teams.css) ---------- */
+html[data-tema="gelap"] #atas { background: var(--tm-rel); border-bottom-color: #2b2b2b; }
+html[data-tema="gelap"] #rel { border-right-color: #2b2b2b; }
+html[data-tema="gelap"] #rel button:hover { background: rgba(255,255,255,.06); }
+html[data-tema="gelap"] #cari { background: var(--gelap-kartu); color: var(--tm-teks); box-shadow: none; border-color: #3a3a3a; }
+html[data-tema="gelap"] #atas .avaSaya::after { border-color: var(--tm-rel); }
+html[data-tema="gelap"] .itm:hover { background: rgba(255,255,255,.05); }
+html[data-tema="gelap"] .itm.buka { background: var(--gelap-kartu); box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+html[data-tema="gelap"] .chip.jalan { background: #2b3a1f; color: #a9d47a; }
+html[data-tema="gelap"] .chip.menunggu { background: #3d3520; color: #f8d22a; }
+html[data-tema="gelap"] .chip.diam { background: #333; color: #d1d1d1; }
+html[data-tema="gelap"] .chip.master { background: var(--tm-ungu-muda); color: var(--tm-ungu3); }
+html[data-tema="gelap"] #panelSesi pre { background: var(--gelap-kartu); border-color: var(--tm-garis); color: var(--tm-teks); }
+html[data-tema="gelap"] #perluWadah #perlu { background: #3a3420 !important; border-color: #5a4f2a !important; }
+html[data-tema="gelap"] #perlu, html[data-tema="gelap"] #perlu .q, html[data-tema="gelap"] #perlu b, html[data-tema="gelap"] #perlu .pkep { color: var(--tm-teks) !important; }
+html[data-tema="gelap"] #perlu .w, html[data-tema="gelap"] #perlu .psub, html[data-tema="gelap"] #perlu .pket, html[data-tema="gelap"] #perlu .ket { color: var(--tm-teks2) !important; }
+html[data-tema="gelap"] #perlu .pit .popsi span { background: var(--gelap-isi); border-color: var(--gelap-garis2); color: var(--tm-teks); }
+html[data-tema="gelap"] #alatDunia { background: var(--gelap-kartu); border-color: var(--tm-garis); box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+html[data-tema="gelap"] #alatDunia button { color: var(--tm-teks); }
+html[data-tema="gelap"] #alatDunia button:hover { background: rgba(255,255,255,.06); }
+/* Aktivitas */
+html[data-tema="gelap"] .aktSaring { background: var(--gelap-kartu); border-color: var(--gelap-garis2); color: var(--tm-teks2); }
+html[data-tema="gelap"] .aktSaring.on { background: var(--tm-ungu); border-color: var(--tm-ungu); color: #1f1f1f; }
+html[data-tema="gelap"] .akt:hover { background: rgba(255,255,255,.05); }
+html[data-tema="gelap"] .aktIk { background: color-mix(in srgb, var(--w) 22%, #1f1f1f); color: color-mix(in srgb, var(--w) 60%, #fff); }
+/* avatar foto: cincin terang tipis supaya avatar berlatar gelap (GPT) tidak tenggelam */
+html[data-tema="gelap"] .ava.foto, html[data-tema="gelap"] .mav2.foto, html[data-tema="gelap"] .ava.mcm.foto { background: #3a3a3a; box-shadow: 0 0 0 1.5px rgba(255,255,255,.28); }
+html[data-tema="gelap"] .ava i, html[data-tema="gelap"] .mav2 i { border-color: var(--tm-latar); }
+/* thumbnail + lightbox */
+html[data-tema="gelap"] .thumbGbr .thumb { background: var(--gelap-kartu); border-color: var(--gelap-garis2); }
+html[data-tema="gelap"] #lightbox .lbBawah, html[data-tema="gelap"] #lightbox button { background: var(--gelap-kartu); color: var(--tm-teks); border-color: var(--gelap-garis2); }
+html[data-tema="gelap"] #lightbox .lbJalur { color: var(--tm-teks2); }
+
+/* ---------- Chat Master (warna tetap di master_gaya.css) ---------- */
+html[data-tema="gelap"] #master { background: var(--tm-latar) !important; border-color: var(--tm-garis) !important; color: var(--tm-teks); }
+html[data-tema="gelap"] #master .mjudul { background: var(--tm-rel) !important; }
+html[data-tema="gelap"] #mSesi .msc { color: var(--tm-teks) !important; }
+html[data-tema="gelap"] #mSesi .msc:hover { background: rgba(255,255,255,.05) !important; }
+html[data-tema="gelap"] #mSesi .msc.on { background: var(--gelap-kartu2) !important; box-shadow: 0 1px 2px rgba(0,0,0,.4) !important; }
+html[data-tema="gelap"] #mSesi .mkilat { background: var(--gelap-kartu) !important; color: var(--tm-teks2) !important; border-color: var(--gelap-garis2) !important; }
+html[data-tema="gelap"] #mSesi .mkilat.on { background: var(--tm-ungu) !important; color: #141414 !important; }
+html[data-tema="gelap"] #master .mkanan, html[data-tema="gelap"] #master .mhead, html[data-tema="gelap"] #master #mTab, html[data-tema="gelap"] #master .mkomposer { background: #262626 !important; }
+html[data-tema="gelap"] #master #mLog { background: var(--tm-latar) !important; }
+html[data-tema="gelap"] #master .mkol .mg { background: var(--gelap-kartu) !important; color: var(--tm-teks) !important; box-shadow: 0 1px 2px rgba(0,0,0,.45) !important; }
+html[data-tema="gelap"] #master .mkol .mg-kamu { background: var(--tm-ungu-muda) !important; color: var(--tm-teks) !important; }
+html[data-tema="gelap"] #master .mg code { background: rgba(255,255,255,.1) !important; color: #f0f0f0; }
+html[data-tema="gelap"] #master .mg a { color: var(--tm-ungu3); }
+html[data-tema="gelap"] #master pre, html[data-tema="gelap"] #master .mk pre { background: #1a1a1a !important; border-color: var(--tm-garis) !important; color: var(--tm-teks) !important; }
+html[data-tema="gelap"] #master .mk { background: rgba(255,255,255,.03) !important; border-color: var(--gelap-garis2) !important; color: var(--tm-teks2) !important; }
+html[data-tema="gelap"] #master .mk summary, html[data-tema="gelap"] #master .mk summary .ke, html[data-tema="gelap"] #master .mk summary::after { color: var(--tm-teks2) !important; }
+html[data-tema="gelap"] #master .mlebih { color: var(--tm-ungu3) !important; }
+html[data-tema="gelap"] #master .mtanya { background: var(--gelap-kartu) !important; border-color: var(--tm-garis) !important; border-left-color: var(--tm-ungu) !important; color: var(--tm-teks) !important; }
+html[data-tema="gelap"] #master .mop, html[data-tema="gelap"] #master .msr { background: var(--gelap-isi) !important; border-color: var(--gelap-garis2) !important; color: var(--tm-teks) !important; }
+html[data-tema="gelap"] #master .mop:hover, html[data-tema="gelap"] #master .msr:hover { border-color: var(--tm-ungu) !important; }
+html[data-tema="gelap"] #master .mop.on { background: var(--tm-ungu) !important; border-color: var(--tm-ungu) !important; color: #141414 !important; }
+html[data-tema="gelap"] #master #mForm { background: var(--gelap-kartu) !important; border-color: var(--gelap-garis2) !important; border-bottom-color: var(--tm-ungu) !important; }
+html[data-tema="gelap"] #master #mTeks { color: var(--tm-teks) !important; }
+html[data-tema="gelap"] #master #mTeks::placeholder { color: var(--tm-teks3); }
+html[data-tema="gelap"] #master .mkanan > #mMenu .mmenul, html[data-tema="gelap"] #master .mmenul { background: var(--gelap-kartu) !important; border-color: var(--gelap-garis2) !important; color: var(--tm-teks) !important; }
+html[data-tema="gelap"] .mav2.cm, html[data-tema="gelap"] #master .mava .ava.mcm { background: var(--tm-ungu) !important; color: #141414 !important; }
+
+/* ---------- saklar tema di bilah atas ---------- */
+#bTema { position: relative; width: 32px; height: 32px; border: 0; border-radius: 4px; background: none; color: var(--tm-teks2); cursor: pointer; display: grid; place-items: center; }
+#bTema:hover { background: rgba(0,0,0,.06); color: var(--tm-ungu); }
+html[data-tema="gelap"] #bTema:hover { background: rgba(255,255,255,.08); }
+#bTema svg { width: 18px; height: 18px; }
+#menuTema { position: fixed; top: 44px; right: 56px; z-index: 60; min-width: 190px; padding: 4px; border-radius: 6px; background: #fff; border: 1px solid var(--tm-garis);
+  box-shadow: 0 8px 24px rgba(0,0,0,.18); display: none; }
+#menuTema.buka { display: block; }
+html[data-tema="gelap"] #menuTema { background: var(--gelap-kartu); border-color: var(--gelap-garis2); box-shadow: 0 8px 24px rgba(0,0,0,.6); }
+#menuTema button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 4px; background: none; color: var(--tm-teks);
+  font: 400 13px/1.2 var(--tm-font); text-align: left; cursor: pointer; }
+#menuTema button:hover { background: rgba(0,0,0,.05); }
+html[data-tema="gelap"] #menuTema button:hover { background: rgba(255,255,255,.06); }
+#menuTema button svg { width: 16px; height: 16px; color: var(--tm-teks2); }
+#menuTema button.on { font-weight: 600; color: var(--tm-ungu); }
+#menuTema button.on svg { color: var(--tm-ungu); }
+#menuTema button .cek { margin-left: auto; visibility: hidden; }
+#menuTema button.on .cek { visibility: visible; }
+/* kartu "Perlu jawabanmu": kepala bergradasi + item berlatar krem di master_gaya.css -> versi gelap */
+html[data-tema="gelap"] #perlu .pkep { background: #3a3420 !important; background-image: none !important; }
+html[data-tema="gelap"] #perlu .pit { background: #2f2b1d !important; border-color: #5a4f2a !important; }
+html[data-tema="gelap"] #perlu .pit:hover { background: #3a3424 !important; }
+html[data-tema="gelap"] #perlu .pit.pit-dialog { background: rgba(227,125,128,.12) !important; border-left-color: #e37d80 !important; }
+html[data-tema="gelap"] #perlu .jn { background: #f8d22a !important; color: #1f1f1f !important; }
+html[data-tema="gelap"] #perlu .jn.jn-dialog { background: #e37d80 !important; color: #1f1f1f !important; }
+html[data-tema="gelap"] #perlu .x { color: var(--tm-teks2) !important; }

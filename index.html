@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kantor Agen</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>  <!-- three.js r160 LOKAL (dipasang pasang.py) -->
+<link rel="stylesheet" href="master_gaya.css">  <!-- gaya Chat Master ala Teams -->
+<link rel="stylesheet" href="tema_teams.css">
+<link rel="stylesheet" href="tema_gelap.css">
+<link rel="stylesheet" href="overhead.css">  <!-- MODE GELAP ala Teams dark -->
+<script>
+  /* tema dipasang SEBELUM halaman tergambar (tidak berkedip putih). Pilihan: 'terang' | 'gelap' | 'sistem' (ikuti Windows), localStorage 'kv2Tema'. */
+  (function () {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    window.pilihanTema = function () { try { return localStorage.getItem('kv2Tema') || 'terang'; } catch (e) { return 'terang'; } };
+    window.terapkanTema = function () { var p = pilihanTema(), g = p === 'gelap' || (p === 'sistem' && mq.matches);
+      document.documentElement.dataset.tema = g ? 'gelap' : 'terang'; dispatchEvent(new Event('ganti-tema')); };
+    window.setTema = function (p) { try { localStorage.setItem('kv2Tema', p); } catch (e) {} terapkanTema(); };
+    mq.addEventListener('change', function () { if (pilihanTema() === 'sistem') terapkanTema(); });
+    terapkanTema();
+  })();
+</script>  <!-- TEMA TEAMS untuk semua UI -->
+</head>
+<body>
+  <!-- Kantor Agen. TEMA TEAMS: bilah atas + rel aplikasi kiri + panel daftar ala daftar chat Teams; dunia 3D mengisi sisa layar. Gaya: tema_teams.css. -->
+  <div id="atas">
+    <span class="waffle" aria-hidden="true"><svg viewBox="0 0 18 18" fill="currentColor"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="15" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="15" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/><circle cx="15" cy="15" r="1.6"/></svg></span>
+    <span class="merek"><i>K</i>Kantor Agen</span>
+    <div class="cari"><label><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input id="cari" type="search" placeholder="Cari sesi, tim, atau tugas" autocomplete="off" aria-label="Cari"></label></div>
+    <div class="kanan"><span class="ringkas" id="ringkas"></span><button id="bTema" type="button" title="Tema: terang / gelap / ikuti sistem" aria-haspopup="true" aria-label="Tema"></button><span class="avaSaya" title="Kamu">K</span></div>
+  </div>
+  <nav id="rel" aria-label="Aplikasi">
+    <button id="rAktivitas" type="button" title="Aktivitas: pertanyaan yang perlu kamu jawab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3.5a5.5 5.5 0 0 0-5.5 5.5v3.6L4.8 15.5h14.4l-1.7-2.9V9A5.5 5.5 0 0 0 12 3.5zM10 18.5a2 2 0 0 0 4 0"/></svg>Aktivitas<span class="bdg" id="bdgAkt"></span></button>
+    <button id="rKantor" type="button" title="Kantor 3D saja (tutup panel)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 20V6l8-3 8 3v14z"/><path d="M9 20v-5h6v5M8 8h2M14 8h2M8 11.5h2M14 11.5h2"/></svg>Kantor</button>
+    <button id="t-sesi" type="button" aria-pressed="true" title="Sesi &amp; agen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 13.6c2.4-.4 4.4 1.2 5 4.4"/></svg>Sesi<span class="bdg" id="bdgSesi"></span></button>
+    <button id="t-catatan" type="button" aria-pressed="false" title="Catatan bersama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 14.5h7M9 18h4"/></svg>Catatan</button>
+    <button id="bMaster" type="button" title="Buka/tutup chat CEO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Chat</button>
+    <span class="spasi"></span>
+  </nav>
+  <div id="dunia" aria-label="Ruang kantor 3D"></div>
+  <div id="alatDunia" role="toolbar" aria-label="Alat ruang">
+    <button id="bDinding" type="button" title="Dinding: potong (ala game sim) / penuh"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 13h12M2 13V8h12v5M2 8V4h12v4M6 4v4M10 8v5"/></svg><span>Dinding: potong</span></button>
+    <button id="bTengah" type="button" title="Kembalikan kamera ke tengah kantor"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="5"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><path d="M8 1v2.5M8 12.5V15M1 8h2.5M12.5 8H15"/></svg>Tengahkan</button>
+  </div>
+  <aside id="panelSesi" aria-label="Daftar">
+    <header><h1 id="judulPanel">Sesi &amp; agen</h1><p id="info">Memuat data sesi...</p></header>
+    <div id="perluWadah"><div id="perlu" aria-live="polite"><div class="pkep" title="Klik untuk melipat"><span class="jml">0</span><span>Perlu jawabanmu</span><span class="ket">klik untuk membuka</span></div><div class="pdaf"></div></div></div>
+    <main id="isi"></main>
+  </aside>
+  <!-- CHAT MASTER ala Teams: logika di master.js -->
+<aside id="master" class="panel" aria-label="Chat CEO">
+    <span class="mrz mrz-w" data-a="w"></span><span class="mrz mrz-e" data-a="e"></span><span class="mrz mrz-s" data-a="s"></span><span class="mrz mrz-sw" data-a="sw" title="Ubah ukuran"></span><span class="mrz mrz-se" data-a="se" title="Ubah ukuran"></span>
+    <div class="mjudul" id="mJudul" title="Seret untuk memindahkan, tarik tepi atau sudut untuk mengubah ukuran"><b>Chat Master</b><span class="mjst"><span class="dot d-mati" id="mDot"></span><span id="mStatus">memuat...</span></span>
+      <span class="mmenu" id="mMenu"><button type="button" class="mmenub" id="mMenuB" title="Menu" aria-label="Menu" aria-haspopup="true">&#8943;</button>
+        <span class="mmenul" role="menu"><button type="button" id="mUlang" role="menuitem">Mulai ulang proses<span class="ket">percakapan dilanjutkan sesudahnya</span></button><button type="button" id="mBaru" class="bahaya" role="menuitem">Percakapan baru<span class="ket">konteks lama dilupakan</span></button></span></span>
+      <button class="tutup" id="mTutup" aria-label="Tutup">&times;</button></div>
+    <div id="mTab"><button type="button" data-v="master" class="on">CEO</button><button type="button" data-v="riwayat">Riwayat</button></div>
+    <div id="mLog"></div>
+    <div class="mkomposer">
+    <div id="mSesi"></div>
+    <div id="mSaran"></div>
+    <div id="mLamp"></div>
+    <div id="mGalat" role="alert"></div>
+    <form id="mForm"><textarea id="mTeks" rows="2" maxlength="8000" placeholder="Tulis ke Master... (Enter kirim, Shift+Enter baris baru, Ctrl+V tempel gambar)"></textarea><button id="mKirim" type="submit">Kirim</button></form>
+    </div>
+</aside>
+<!-- GELEMBUNG CHAT: membuka #master yang SAMA sebagai jendela kecil di atas dunia 3D -->
+<button id="bGelembung" type="button" title="Chat CEO sambil melihat kantor" aria-label="Chat CEO" aria-expanded="false"><span class="gIsi"></span><svg class="gTutup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9.5l6 6 6-6"/></svg><i class="gSt"></i><span class="gBdg"></span></button>
+<script src="master.js"></script>
+<script type="module" src="kantor3d.js"></script>
+<script type="module" src="karakter3d.js"></script>
+<script type="module" src="hidup.js"></script>  <!-- suasana hidup: jalan, pantri, toilet, tamu, lapor ke CEO -->
+<script type="module" src="overhead.js"></script>  <!-- label di atas kepala: siapa + status + apa yang dikerjakan -->  <!-- figur pegawai 3D gaya A (model/*.glb, kalau ada) -->
+<script type="module">   /* modul: lingkup sendiri, tidak bentrok dengan $ / esc milik master.js */
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const jam = (t) => t ? new Date(t * 1000).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '-';
+const durasi = (d) => { d = Math.max(0, Math.round(d || 0)); return d < 60 ? d + ' dtk' : d < 3600 ? Math.round(d / 60) + ' mnt' : (d / 3600).toFixed(1) + ' jam'; };
+const hue = (s) => (window.hashTeks ? window.hashTeks(String(s || '')) : [...String(s || '')].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7)) % 360;
+const ini = (s) => s === 'CEO' ? 'CEO' : window.inisial ? window.inisial(s) : (String(s || '?').match(/[A-Za-z0-9]+/g) || ['?']).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const tampil = (s) => (s && s.master ? 'CEO' : s ? s.deskripsi : '');   // NAMA TAMPILAN: Chat Master = "CEO"; data/alamat tetap
+const fotoUrl = (nama, ag) => (ag && window.avatarAgen ? window.avatarAgen(ag) : window.avatarUrl ? window.avatarUrl(nama) : null);   // avatar per ID sesi (avatar.json)
+const ava = (nama, st, kecil, ag) => { const u = fotoUrl(nama, ag);
+  return `<span class="ava${kecil ? ' kecil' : ''}${u ? ' foto' : ''}" style="--h:${hue(nama)}">${esc(ini(nama))}${u ? `<img class="fotoAva" src="${esc(u)}" alt="">` : ''}<i class="${esc(st)}"></i></span>`; };
+let mode = 'sesi', DATA = null;
+const BUKA = new Set();   // kartu yang dibuka (rincian tampil), bertahan antar pembaruan 3 dtk
+
+/* ---------- rel aplikasi: Kantor (panel tutup) / Sesi / Catatan; panel ikut menggeser dunia 3D ---------- */
+function aturPanel(m) {
+  mode = m; document.body.classList.toggle('panelBuka', m !== null);
+  $('#rKantor').classList.toggle('on', m === null);
+  $('#t-sesi').setAttribute('aria-pressed', m === 'sesi'); $('#t-catatan').setAttribute('aria-pressed', m === 'catatan'); $('#rAktivitas').setAttribute('aria-pressed', m === 'aktivitas');
+  $('#judulPanel').textContent = m === 'catatan' ? 'Catatan bersama' : m === 'aktivitas' ? 'Aktivitas' : 'Sesi & agen';
+  dispatchEvent(new Event('resize')); if (m) muat();
+}
+$('#rKantor').addEventListener('click', () => aturPanel(null));
+$('#t-sesi').addEventListener('click', () => aturPanel(mode === 'sesi' ? null : 'sesi'));
+$('#t-catatan').addEventListener('click', () => aturPanel(mode === 'catatan' ? null : 'catatan'));
+$('#bDinding').addEventListener('click', () => { if (!window.KANTOR) return; const m = window.KANTOR.aturDinding.mode === 'penuh' ? 'potong' : 'penuh'; window.KANTOR.aturDinding(m); $('#bDinding span').textContent = 'Dinding: ' + m; });
+$('#bTengah').addEventListener('click', () => window.KANTOR && window.KANTOR.kontrol.reset());
+$('#cari').addEventListener('input', () => { if (mode !== 'sesi') aturPanel('sesi'); else gambarSesi(); });
+/* klik kartu sesi = buka chat-nya (ala Teams: klik orang -> chat). Panah kecil = rincian. */
+$('#isi').addEventListener('click', (e) => { const it = e.target.closest('.itm'); if (!it) return; const k = it.dataset.id;
+  if (e.target.closest('.timLipat')) { TIMBUKA.has(k) ? TIMBUKA.delete(k) : TIMBUKA.add(k); gambarSesi(); document.querySelector(`.itm[data-id="${CSS.escape(k)}"] .timLipat`)?.focus(); return; }
+  if (e.target.closest('.bRinci')) { BUKA.has(k) ? BUKA.delete(k) : BUKA.add(k); it.classList.toggle('buka'); return; }
+  const s = DATA && DATA.agen.find((a) => String(a.id) === k); if (s) bukaChatSesi(s); });
+async function bukaChatSesi(s) {   // memakai fungsi global master.js (bukaChat, ambilSesi, ...) seperti klik "Perlu jawabanmu"
+  const L = leadInduk(s); if (L) { notif('tanya', s.deskripsi, 'anggota tim: chat lewat Lead-nya, ' + L.deskripsi); s = L; }   // anggota -> Lead
+  chatPenuh(); if (!MCHAT.buka) bukaChat(true);
+  const cari = () => MCHAT.sesi.find((x) => x.nama === s.deskripsi || (s.judul_sesi && x.nama === s.judul_sesi));
+  let x = null;
+  if (!s.master) { if (!cari()) await ambilSesi(); x = cari(); }
+  if (x) { MCHAT.tujuan = x.nama; MCHAT.lihat = 'riwayat'; MCHAT.riw = null; } else { MCHAT.tujuan = ''; MCHAT.lihat = 'master'; }
+  window.gambarSesi(); gambarChat(true); gambarSaran(); if (x) ambilRiwayat();
+  if (!s.master && !x) notif('tanya', s.deskripsi, 'sesi ini belum bisa dihubungi langsung; pesan lewat CEO');
+}
+
+window.KV2 = { bukaChatSesi, bukaCEO: () => { if (!chatBuka()) bGel.click(); } };   // dipakai overhead.js: klik karakter = chat sesinya (CEO = gelembung, kantor tetap terlihat)
+
+/* ---------- daftar fork di bawah kartu Lead: satu kolom rata, nama tanpa awalan "<Lead> - ",
+   yang bertanya lalu yang kerja di atas, sisanya alfabetis; lebih dari TIM_TAMPIL dilipat. Klik baris = sama dengan klik kartu (chat lewat Lead). ---------- */
+const TIM_TAMPIL = 5, TIMBUKA = new Set();
+const bertanya = (a) => { try { return PERLU.item.some((x) => !PERLU.tutup.has(kunciPerlu(x)) && (x.nama === a.deskripsi || (a.judul_sesi && x.nama === a.judul_sesi))); } catch (e) { return false; } };
+function daftarTim(s, tim, k, q) {
+  const awalan = [s.deskripsi, tampil(s)].filter(Boolean).map((n) => n + ' - '), nama = (f) => { const a = awalan.find((x) => f.deskripsi.startsWith(x)); return a ? f.deskripsi.slice(a.length) : f.deskripsi; };
+  const daf = tim.map((f) => ({ f, n: nama(f), u: bertanya(f) ? 0 : f.status === 'jalan' ? 1 : 2 })).sort((a, b) => a.u - b.u || a.n.localeCompare(b.n, 'id'));
+  const wajib = daf.filter((x) => x.u < 2).length, sisa = daf.length - Math.max(TIM_TAMPIL, wajib), lipat = !q && !TIMBUKA.has(k) && sisa > 1, tampak = lipat ? daf.slice(0, daf.length - sisa) : daf;   // yang kerja / bertanya tidak pernah ikut terlipat
+  return `<div class="tim"><div class="timJudul"><span>Tim · ${tim.length} fork</span><span title="Chat dan laporan anggota tim lewat Lead ini">lapor lewat Lead</span></div>
+    ${tampak.map(({ f, n, u }) => `<div class="ang" title="${esc(f.deskripsi)}">${ava(f.deskripsi, f.status, true, f)}<span class="angNama">${esc(n)}</span><span class="angSt s${u}">${['Tanya', 'Kerja', 'Standby'][u]}</span></div>`).join('')}
+    ${!q && sisa > 1 ? `<button type="button" class="timLipat" aria-expanded="${!lipat}">${lipat ? `+${sisa} lainnya` : 'Lipat'}</button>` : ''}</div>`;
+}
+
+/* ---------- daftar sesi ala daftar chat Teams ---------- */
+function gambarSesi() {
+  if (!DATA) return;
+  const hidup = DATA.agen.filter((a) => a.status !== 'selesai');
+  /* anggota (fork dengan Lead induk aktif) TIDAK jadi kartu sendiri: tampil di bawah kartu Lead-nya; chat ke mereka lewat Lead */
+  const lead = hidup.filter((a) => a.peran === 'Lead' && !leadInduk(a)), anggota = hidup.filter((a) => a.peran === 'Lead' && leadInduk(a)), sub = hidup.filter((a) => a.peran !== 'Lead');
+  const head = window.KANTOR ? window.KANTOR.head().map((h) => h.id) : [];
+  $('#info').textContent = `${lead.length} lead · ${anggota.length} anggota · ${sub.length} subagen aktif · update ${jam(DATA.sekarang)}` + (DATA.peringatan ? ' · ' + DATA.peringatan : '');
+  $('#ringkas').textContent = `${lead.length} lead · ${anggota.length} anggota · ${head.length} tim`;
+  $('#bdgSesi').textContent = lead.filter((s) => s.status === 'menunggu').length || '';
+  const q = $('#cari').value.trim().toLowerCase();
+  const kena = (s) => [tampil(s), s.deskripsi, s.tugas_kini, s.proyek, s.teks_akhir].some((x) => String(x || '').toLowerCase().includes(q));
+  const timDari = (s) => anggota.filter((f) => f.induk === sidAgen(s));
+  const cocok = (s) => !q || kena(s) || timDari(s).some(kena);
+  const daf = lead.filter(cocok);
+  if (!daf.length) { $('#isi').innerHTML = `<p class="kosong">${q ? 'Tidak ada yang cocok dengan "' + esc(q) + '".' : 'Tidak ada sesi aktif.'}</p>`; return; }
+  const kartu = (s) => {
+    const anak = sub.filter((a) => a.sesi === s.sesi), tim = timDari(s), k = String(s.id);
+    return `<div class="itm${BUKA.has(k) ? ' buka' : ''}" data-id="${esc(k)}">${ava(tampil(s), s.status, false, s)}
+      <div class="isiItm"><div class="b1"><b>${esc(tampil(s))}</b><time>${jam(s.mulai)}</time><button type="button" class="bRinci" title="Rincian sesi" aria-label="Rincian sesi"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
+        <div class="pra">${esc((s.tugas_kini || s.teks_akhir || '-').slice(0, 220))}</div>
+        ${tim.length ? daftarTim(s, tim, k, q) : ''}
+        <div class="rinci">
+          <span class="chip ${esc(s.status)}">${esc(s.status)}</span>${s.master ? '<span class="chip master">Koordinator</span>' : ''}${head.includes(s.id) ? '<span class="chip master">punya ruang tim</span>' : ''}
+          <p><b>Durasi</b> ${durasi(s.durasi)} · <b>Folder</b> ${esc(s.proyek || '-')}</p>
+          <p><b>Alat terakhir</b> ${esc(s.tool_akhir || '-')} ${esc((s.detail_akhir || '').slice(0, 80))}</p>
+          ${s.jejak && s.jejak.length ? `<p><b>Jejak</b> ${s.jejak.slice(-4).map((j) => esc(j.slice(0, 60))).join(' → ')}</p>` : ''}
+          ${s.teks_akhir ? `<p><b>Kalimat terakhir</b> “${esc(s.teks_akhir.slice(0, 220))}”</p>` : ''}
+          ${anak.length ? `<div class="anak">${anak.map((a) => `<div class="sub">${ava(a.deskripsi || a.peran, a.status, true)}<span><b>${esc(a.peran)}</b> ${esc(a.deskripsi)} · ${durasi(a.durasi)} · ${a.tools} alat</span></div>`).join('')}</div>` : ''}
+        </div></div></div>`;
+  };
+  const grup = [['Butuh perhatian', daf.filter((s) => s.status === 'menunggu')], ['Sedang bekerja', daf.filter((s) => s.status === 'jalan')], ['Diam', daf.filter((s) => !['menunggu', 'jalan'].includes(s.status))]];
+  $('#isi').innerHTML = grup.filter(([, xs]) => xs.length).map(([j, xs]) => `<div class="grupJudul">${j}</div>` + xs.map(kartu).join('')).join('');
+}
+async function muatSesi() { DATA = await (await fetch('/api/sesi', { cache: 'no-store' })).json(); pantauSesi(); if (mode === 'sesi') gambarSesi(); else if (mode === 'aktivitas') gambarAktivitas(); }
+async function muatCatatan() {
+  const t = await (await fetch('/api/catatan', { cache: 'no-store' })).text();
+  $('#info').textContent = 'Disusun ulang tiap 3 dtk, tidak ditulis ke file';
+  $('#isi').innerHTML = `<pre>${esc(t)}</pre>`;
+}
+async function muat() { try { await muatSesi(); if (mode === 'catatan') await muatCatatan(); } catch (e) { $('#info').textContent = 'Gagal memuat: ' + e.message; } }
+aturPanel('sesi'); setInterval(muat, 3000);
+/* Chat Master MENYATU (bukan jendela kedua): dua tampilan untuk #master yang sama:
+   - penuh (tombol Chat di rel)  = body.modeChat, panel Sesi/Catatan ditutup, dunia 3D tertutup; tombol rel lain menutup chat
+   - gelembung (tombol bulat kanan bawah) = body.modeGelembung, jendela kecil; dunia 3D dan panel tetap terlihat dan bisa dipakai */
+const mWin = document.getElementById('master'), chatBuka = () => mWin.classList.contains('buka'), bGel = document.getElementById('bGelembung'), GEL_K = 'kv2Gelembung';
+let gelembung = false; try { gelembung = localStorage.getItem(GEL_K) === '1'; } catch (e) {}
+const aturGelembung = (v) => { gelembung = v; try { localStorage.setItem(GEL_K, v ? '1' : ''); } catch (e) {} };
+const tutupChat = () => { if (chatBuka() && !gelembung) bukaChat(false); };
+const pantauChat = () => { const on = chatBuka(); if (!on && gelembung) aturGelembung(false); const penuh = on && !gelembung;
+  document.body.classList.toggle('modeChat', penuh); document.body.classList.toggle('modeGelembung', on && gelembung);
+  bGel.setAttribute('aria-expanded', on && gelembung); document.getElementById('bMaster').classList.toggle('on', penuh);
+  if (penuh && mode !== null) { mode = null; document.body.classList.remove('panelBuka'); for (const id of ['#t-sesi', '#t-catatan', '#rAktivitas']) $(id).setAttribute('aria-pressed', false); }
+  $('#rKantor').classList.toggle('on', !penuh && mode === null); dispatchEvent(new Event('resize')); };
+new MutationObserver(pantauChat).observe(mWin, { attributes: true, attributeFilter: ['class'] }); pantauChat();
+const chatPenuh = () => { if (chatBuka() && gelembung) { aturGelembung(false); pantauChat(); gambarChat(true); } };   // gelembung -> tampilan penuh
+document.getElementById('bMaster').addEventListener('click', (e) => { if (chatBuka() && gelembung) { e.stopImmediatePropagation(); chatPenuh(); } }, true);
+bGel.addEventListener('click', () => { if (chatBuka()) { bukaChat(false); return; }
+  aturGelembung(true); MCHAT.tujuan = ''; MCHAT.lihat = 'master'; bukaChat(true); pantauChat(); window.gambarSesi(); gambarChat(true); gambarSaran(); });   // gelembung = selalu ke CEO
+{ const alat = document.createElement('span'); alat.className = 'gelAlat';
+  alat.innerHTML = '<button type="button" data-g="penuh" title="Buka penuh" aria-label="Buka penuh"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3H13v3.5M13 3L9 7M6.5 13H3V9.5M3 13l4-4"/></svg></button><button type="button" data-g="kecil" title="Kecilkan (Esc)" aria-label="Kecilkan"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 8.5h9"/></svg></button>';
+  mWin.querySelector('.mkanan').appendChild(alat);
+  alat.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.g === 'penuh') chatPenuh(); else { bukaChat(false); bGel.focus(); } });
+  mWin.addEventListener('keydown', (e) => { if (e.key === 'Escape' && gelembung) { e.stopPropagation(); bukaChat(false); bGel.focus(); } }); }
+/* lencana gelembung: jumlah balasan CEO yang belum dilihat (id terakhir yang dilihat disimpan, jadi tetap benar sesudah muat ulang) + titik status */
+{ const K_LIHAT = 'kv2GelLihat'; let lihat = null; try { const v = localStorage.getItem(K_LIHAT); lihat = v === null ? null : Number(v); } catch (e) {}
+  const simpan = (v) => { lihat = v; try { localStorage.setItem(K_LIHAT, v); } catch (e) {} };
+  const segar = () => { const akhir = Number(MCHAT.akhir) || 0, u = typeof avatarMaster === 'function' ? avatarMaster() : null, isi = bGel.querySelector('.gIsi');
+    const html = u ? `<img src="${esc(u)}" alt="">` : 'CEO'; if (isi.dataset.h !== html) { isi.dataset.h = html; isi.innerHTML = html; }
+    bGel.querySelector('.gSt').className = 'gSt ' + (MCHAT.status === 'sibuk' ? 'sibuk' : MCHAT.status === 'mati' ? 'mati' : 'siap');
+    if (MCHAT.dimuat && (lihat === null || akhir < lihat || (chatBuka() && MCHAT.lihat === 'master' && !document.hidden && lihat !== akhir))) simpan(akhir);
+    const n = lihat === null ? 0 : MCHAT.ev.filter((e) => e.j === 'master' && Number(e.id) > lihat && !/^\s*\[kilat dicatat\]/i.test(String(e.teks || ''))).length;
+    bGel.querySelector('.gBdg').textContent = n ? (n > 99 ? '99+' : n) : ''; bGel.title = n ? n + ' balasan CEO belum dibaca' : 'Chat CEO sambil melihat kantor'; };
+  if (!MCHAT.dimuat) ambilChat();   // dulu pesan Master baru diambil sesudah chat dibuka sekali; lencana dan Aktivitas butuh sejak awal
+  setInterval(segar, 800); segar(); }
+for (const id of ['#rKantor', '#t-sesi', '#t-catatan', '#rAktivitas']) $(id).addEventListener('click', tutupChat, true);   // fase tangkap: tutup chat dulu, lalu panel diatur
+{ const menu = document.getElementById('mMenu'), kanan = mWin.querySelector('.mkanan'); if (menu && kanan) kanan.insertBefore(menu, kanan.querySelector('.mhead').nextSibling); }
+/* PENJAGA aturan "lewat Lead": kalau tujuan chat menjadi sesi anggota (lewat jalur apa pun), dialihkan ke Lead-nya */
+setInterval(() => { if (!MCHAT.tujuan) return; const ag = (semuaAgen() || []).find((x) => x.peran === 'Lead' && x.status !== 'selesai' && (x.deskripsi === MCHAT.tujuan || x.judul_sesi === MCHAT.tujuan));
+  const L = leadInduk(ag); if (!L) return; const x = MCHAT.sesi.find((y) => y.nama === L.deskripsi || y.nama === L.judul_sesi);
+  notif('tanya', MCHAT.tujuan, 'anggota tim: dialihkan ke Lead-nya, ' + L.deskripsi);
+  MCHAT.tujuan = x ? x.nama : ''; MCHAT.lihat = x ? 'riwayat' : 'master'; MCHAT.riw = null; window.gambarSesi(); gambarChat(true); gambarSaran(); if (x) ambilRiwayat(); }, 400);
+/* =================== AKTIVITAS: riwayat pemberitahuan ala Teams ===================
+   Sumber: balasan / laporan lewat Chat Master (MCHAT.ev), pertanyaan & izin yang menunggu (PERLU), sesi mulai / selesai / menunggu jawaban
+   (/api/sesi), ruang tim dibuat / ditutup (KANTOR.head), dan semua pemberitahuan kecil di layar (notif). Disimpan di localStorage (maks 300),
+   jadi tetap ada sesudah muat ulang; kejadian selama halaman tertutup ikut tercatat saat dibuka (keadaan terakhir juga disimpan).
+   Kunjungan PERTAMA hanya merekam keadaan awal (riwayat lama tidak dibanjirkan). Lencana merah = belum dibaca. Klik = tandai dibaca + buka sumbernya. */
+const AKT_K = 'kv2Aktivitas', KEAD_K = 'kv2AktKeadaan';
+const bacaJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+let AKT = bacaJ(AKT_K, []), KEAD = bacaJ(KEAD_K, { evAkhir: null, perlu: null, sesi: null, tim: null }), saringAkt = 'semua';
+const simpanAkt = () => { try { localStorage.setItem(AKT_K, JSON.stringify(AKT.slice(0, 300))); localStorage.setItem(KEAD_K, JSON.stringify(KEAD)); } catch (e) {} };
+const bersih = (s) => String(s || '').replace(/\*\*/g, '').replace(/`/g, '').replace(/\s+/g, ' ').trim();
+function catat(jenis, judul, teks, buka, w) {
+  AKT.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), w: Number(w) || Date.now() / 1000, jenis, judul: bersih(judul).slice(0, 120), teks: bersih(teks).slice(0, 400), buka: buka || null, baca: false });
+  AKT = AKT.slice(0, 300); simpanAkt(); segarAkt();
+}
+const notifAsli = window.notif;   // pemberitahuan kecil di layar ikut dicatat
+window.notif = function (ikon, judul, teks, penting) { try { catat('notif', judul, teks, null); } catch (e) {} return notifAsli.apply(this, arguments); };
+setInterval(() => {   // pesan baru lewat Chat Master
+  if (!MCHAT.dimuat) return;
+  const akhir = Number(MCHAT.akhir) || 0;
+  if (KEAD.evAkhir == null || akhir < Number(KEAD.evAkhir)) { KEAD.evAkhir = akhir; simpanAkt(); return; }   // pertama kali / riwayat server direset
+  for (const e of MCHAT.ev) {
+    if (Number(e.id) <= Number(KEAD.evAkhir)) continue;
+    const teks = String(e.teks || '');
+    if (e.j === 'master' && !/^\s*\[kilat dicatat\]/i.test(teks)) {
+      const d = teks.match(/^\s*\[dari ([^\]\n]{1,40})\]\s*/);
+      if (d) catat('laporan', d[1] + ' (lewat Master)', teks.slice(d[0].length), { nama: d[1] }, e.w);
+      else if (/Perlu kamu jawab/i.test(teks)) catat('tanya', 'CEO bertanya', teks.split(/Perlu kamu jawab\s*:?\**\s*:?/i)[1] || teks, { master: true }, e.w);
+      else catat('balasan', 'CEO membalas', teks, { master: true }, e.w);
+    }   // 'masuk' (laporan mentah sesi ke Master) TIDAK dicatat: yang sampai ke kamu = terusan Master "[dari X] ..." di atas (tidak dobel)
+  }
+  KEAD.evAkhir = akhir; simpanAkt();
+}, 1000);
+setInterval(() => {   // pertanyaan / izin / dialog yang menunggu jawabanmu
+  const kini = PERLU.item.map(kunciPerlu);
+  if (KEAD.perlu == null) { KEAD.perlu = kini; simpanAkt(); return; }
+  for (const x of PERLU.item) if (!KEAD.perlu.includes(kunciPerlu(x)))
+    catat(x.jenis === 'izin' ? 'izin' : x.jenis === 'dialog' ? 'dialog' : 'tanya', x.nama + (x.jenis === 'izin' ? ' minta izin' : ' bertanya'), x.teks, { nama: x.nama }, x.w);
+  if (kini.join('\n') !== KEAD.perlu.join('\n')) { KEAD.perlu = kini; simpanAkt(); }
+}, 1000);
+function pantauSesi() {   // dipanggil tiap /api/sesi dimuat (3 dtk)
+  const kini = {};
+  for (const a of DATA.agen) if (a.peran === 'Lead' && a.status !== 'selesai' && !a.master) kini[a.id] = { n: a.deskripsi, s: a.status, t: a.teks_akhir || a.tugas_kini || '' };
+  if (KEAD.sesi == null) KEAD.sesi = kini;
+  else {
+    for (const [id, a] of Object.entries(kini)) {
+      const l = KEAD.sesi[id];
+      if (!l) catat('sesi_mulai', 'Sesi mulai: ' + a.n, a.t, { nama: a.n });
+      else if (a.s === 'menunggu' && l.s !== 'menunggu') catat('menunggu', a.n + ' menunggu kamu', a.t, { nama: a.n });
+    }
+    for (const [id, l] of Object.entries(KEAD.sesi)) if (!kini[id]) catat('sesi_selesai', 'Sesi selesai: ' + l.n, l.t, null);
+    KEAD.sesi = kini;
+  }
+  const tim = window.KANTOR ? window.KANTOR.head().map((h) => ({ id: h.id, n: h.nama })) : null;
+  if (tim) {
+    if (KEAD.tim == null) KEAD.tim = tim;
+    else {
+      for (const h of tim) if (!KEAD.tim.some((x) => x.id === h.id)) catat('tim', 'Ruang tim dibuat: ' + h.n, 'Lead ini punya anggota aktif, ruangnya muncul di sayap kantor.', { nama: h.n });
+      for (const h of KEAD.tim) if (!tim.some((x) => x.id === h.id)) catat('tim', 'Ruang tim ditutup: ' + h.n, 'Tidak ada anggota aktif lagi.', null);
+      KEAD.tim = tim;
+    }
+  }
+  simpanAkt();
+}
+const IKON_AKT = {
+  balasan: ['#5b5fc7', 'M4 5h16v11H9l-5 4z'], tanya: ['#c4314b', 'M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 16.5v.5'], izin: ['#c4314b', 'M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z'],
+  dialog: ['#c4314b', 'M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 16.5v.5'], laporan: ['#0f7b5f', 'M6 3h9l4 4v14H6zM9 11h7M9 15h7'],
+  menunggu: ['#c27c0e', 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'], sesi_mulai: ['#3b7a17', 'M8 5l11 7-11 7z'], sesi_selesai: ['#616161', 'M5 12l5 5 9-10'],
+  tim: ['#5b5fc7', 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M16 10.5a2.5 2.5 0 1 0 0-5M17.5 14.6c1.8.4 3 1.8 3.4 4.4'],
+  notif: ['#616161', 'M12 3.5a5.5 5.5 0 0 0-5.5 5.5v3.6L4.8 15.5h14.4l-1.7-2.9V9A5.5 5.5 0 0 0 12 3.5zM10 18.5a2 2 0 0 0 4 0'] };
+const SARING = { semua: ['Semua', () => true], belum: ['Belum dibaca', (x) => !x.baca], tanya: ['Pertanyaan', (x) => ['tanya', 'izin', 'dialog', 'menunggu'].includes(x.jenis)],
+  laporan: ['Laporan', (x) => ['laporan', 'balasan'].includes(x.jenis)], sesi: ['Sesi & tim', (x) => ['sesi_mulai', 'sesi_selesai', 'tim'].includes(x.jenis)] };
+const hari = (w) => { const d = new Date(w * 1000), k = new Date(); const s = (x) => x.toDateString(); const kemarin = new Date(k - 864e5);
+  return s(d) === s(k) ? 'Hari ini' : s(d) === s(kemarin) ? 'Kemarin' : d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' }); };
+function segarAkt() {
+  const n = AKT.filter((x) => !x.baca).length; $('#bdgAkt').textContent = n ? (n > 99 ? '99+' : n) : '';
+  if (mode === 'aktivitas') gambarAktivitas();
+}
+function gambarAktivitas() {
+  const n = AKT.filter((x) => !x.baca).length;
+  $('#info').textContent = `${AKT.length} pemberitahuan · ${n} belum dibaca`;
+  const xs = AKT.filter(SARING[saringAkt][1]);
+  let h = `<div class="aktAlat">${Object.entries(SARING).map(([k, [l]]) => `<button type="button" class="aktSaring${k === saringAkt ? ' on' : ''}" data-s="${k}">${l}</button>`).join('')}`
+    + `<button type="button" class="aktSemuaBaca"${n ? '' : ' disabled'}>Tandai semua dibaca</button></div>`;
+  if (!xs.length) h += `<p class="kosong">${AKT.length ? 'Tidak ada pemberitahuan di saringan ini.' : 'Belum ada aktivitas. Balasan CEO, laporan sesi, pertanyaan yang menunggu jawabanmu, sesi mulai/selesai, dan ruang tim akan tercatat di sini.'}</p>`;
+  let hr = '';
+  for (const x of xs) {
+    const hh = hari(x.w); if (hh !== hr) { h += `<div class="grupJudul">${hh}</div>`; hr = hh; }
+    const [w, d] = IKON_AKT[x.jenis] || IKON_AKT.notif;
+    h += `<div class="akt${x.baca ? '' : ' belum'}" data-id="${esc(x.id)}" title="${x.buka ? 'Klik untuk membuka' : 'Klik untuk menandai dibaca'}"><span class="aktIk" style="--w:${w}"><svg viewBox="0 0 24 24"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
+      + `<span class="aktIsi"><span class="b1"><b>${esc(x.judul)}</b><time>${jam(x.w)}</time></span><span class="aktTeks">${esc(x.teks)}</span></span></div>`;
+  }
+  $('#isi').innerHTML = h;
+}
+$('#isi').addEventListener('click', (e) => {
+  if (mode !== 'aktivitas') return;
+  const s = e.target.closest('.aktSaring'); if (s) { saringAkt = s.dataset.s; gambarAktivitas(); return; }
+  if (e.target.closest('.aktSemuaBaca')) { AKT.forEach((x) => { x.baca = true; }); simpanAkt(); segarAkt(); return; }
+  const it = e.target.closest('.akt'); if (!it) return;
+  const x = AKT.find((y) => y.id === it.dataset.id); if (!x) return;
+  x.baca = true; simpanAkt(); segarAkt();
+  if (!x.buka) return;
+  if (x.buka.master) { if (!MCHAT.buka) bukaChat(true); MCHAT.tujuan = ''; MCHAT.lihat = 'master'; window.gambarSesi(); gambarChat(true); gambarSaran(); return; }
+  const a = DATA && DATA.agen.find((y) => y.peran === 'Lead' && y.status !== 'selesai' && (y.deskripsi === x.buka.nama || y.judul_sesi === x.buka.nama));
+  if (a) bukaChatSesi(a); else notifAsli('tanya', x.buka.nama, 'sesi ini sudah tidak aktif');
+});
+$('#rAktivitas').addEventListener('click', () => aturPanel(mode === 'aktivitas' ? null : 'aktivitas'));
+/* =================== CHAT MENEMPEL KE BAWAH + tombol "ke bawah" ber-badge. Penyebab "agak naik": master.js hanya menggulir bila jarak ke dasar < 40 px DIHITUNG SEBELUM render, lalu tinggi isi
+   bertambah sesudahnya (thumbnail dimuat, chip saran, kotak ketik membesar). Di sini: status `nempel` dilacak dari gulir user sendiri (< 100 px),
+   lalu dipertahankan sesudah render, saat gambar selesai dimuat, dan saat ukuran kotak chat berubah. =================== */
+{ const log = document.getElementById('mLog'), kanan = mWin.querySelector('.mkanan'), komposer = mWin.querySelector('.mkomposer');
+  const ST = { nempel: true, jumlahSaatPergi: 0, belum: 0, tujuan: null, otomatisSampai: 0 };   // otomatisSampai: selama gulir halus tombol, gulir bukan dari user
+  const tombol = document.createElement('button'); tombol.type = 'button'; tombol.id = 'bKeBawah'; tombol.title = 'Ke pesan terbaru'; tombol.setAttribute('aria-label', 'Ke pesan terbaru');
+  tombol.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg><span class="bdgBawah" hidden></span>';
+  kanan.appendChild(tombol);
+  const jumlah = () => log.querySelectorAll('.mg').length;   // hitung gelembung (pesan berurutan dari pengirim sama digabung dalam satu baris)
+  const diDasar = () => log.scrollHeight - log.scrollTop - log.clientHeight < 100;
+  const keBawah = (halus) => { log.scrollTo({ top: log.scrollHeight, behavior: halus ? 'smooth' : 'auto' }); };
+  const segarTombol = () => {
+    const b = tombol.querySelector('.bdgBawah'); b.hidden = !ST.belum; b.textContent = ST.belum > 99 ? '99+' : ST.belum;
+    tombol.classList.toggle('tampil', !ST.nempel); tombol.style.bottom = ((komposer ? komposer.offsetHeight : 90) + 14) + 'px';
+  };
+  ST.tangan = -1e9;   // kapan user terakhir menggulir sendiri (roda, sentuh, papan tombol, seret bilah gulir)
+  for (const ev of ['wheel', 'touchmove', 'keydown']) log.addEventListener(ev, () => { ST.tangan = performance.now(); }, { passive: true });
+  log.addEventListener('pointerdown', () => { ST.tangan = Infinity; }); addEventListener('pointerup', () => { if (ST.tangan === Infinity) ST.tangan = performance.now(); });
+  log.addEventListener('scroll', () => {
+    const d = diDasar();
+    if (!d && performance.now() < ST.otomatisSampai) return;   // animasi gulir halus dari tombol masih berjalan
+    if (!d && ST.nempel && performance.now() - ST.tangan > 800) { keBawah(false); return; }   // bergeser karena tata letak (muat ulang, gelembung <-> penuh), bukan digulir user
+    if (d && !ST.nempel) { ST.nempel = true; ST.belum = 0; }
+    else if (!d && ST.nempel) { ST.nempel = false; ST.jumlahSaatPergi = jumlah(); ST.belum = 0; }
+    segarTombol();
+  }, { passive: true });
+  const asli = window.gambarChat;
+  window.gambarChat = function (gulir) {
+    const tujuan = (MCHAT.lihat || '') + '|' + (MCHAT.tujuan || '');
+    if (tujuan !== ST.tujuan) { ST.tujuan = tujuan; ST.nempel = true; ST.belum = 0; gulir = true; }   // ganti chat -> mulai di bawah
+    const r = asli.apply(this, arguments);
+    if (gulir || ST.nempel) { keBawah(false); ST.nempel = true; ST.belum = 0; }
+    else ST.belum = Math.max(0, jumlah() - ST.jumlahSaatPergi);
+    segarTombol(); return r;
+  };
+  // tinggi isi berubah SESUDAH render: gambar/thumbnail selesai dimuat, atau kotak chat mengecil (chip saran muncul, kotak ketik membesar)
+  // fase tangkap berjalan SEBELUM onload thumbnail membesarkan gambarnya -> tunggu satu bingkai, baru gulir
+  log.addEventListener('load', () => { if (ST.nempel) requestAnimationFrame(() => { if (ST.nempel) keBawah(false); }); }, true);
+  new ResizeObserver(() => { if (ST.nempel) keBawah(false); segarTombol(); }).observe(log);
+  if (komposer) new ResizeObserver(() => { if (ST.nempel) keBawah(false); segarTombol(); }).observe(komposer);
+  // kirim pesan = selalu ke bawah
+  document.getElementById('mForm').addEventListener('submit', () => { ST.nempel = true; ST.belum = 0; setTimeout(() => keBawah(false), 0); }, true);
+  tombol.addEventListener('click', () => { ST.nempel = true; ST.belum = 0; ST.otomatisSampai = performance.now() + 1500; keBawah(true); segarTombol();
+    setTimeout(() => { if (ST.nempel) keBawah(false); }, 1550); });   // jaga-jaga: isi bertambah selama animasi
+  segarTombol();
+}
+/* SAKLAR TEMA: ikon di bilah atas -> menu Terang / Gelap / Ikuti sistem */
+{ const IK_T = { terang: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',
+    gelap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+    sistem: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg>' };
+  const NAMA_T = { terang: 'Terang', gelap: 'Gelap', sistem: 'Ikuti sistem' };
+  const b = $('#bTema'), m = document.createElement('div'); m.id = 'menuTema'; m.setAttribute('role', 'menu'); document.body.appendChild(m);
+  const segarT = () => { const p = pilihanTema(); b.innerHTML = IK_T[p]; b.title = 'Tema: ' + NAMA_T[p];
+    m.innerHTML = Object.keys(NAMA_T).map((k) => `<button type="button" role="menuitemradio" aria-checked="${k === p}" data-t="${k}" class="${k === p ? 'on' : ''}">${IK_T[k]}${NAMA_T[k]}<span class="cek">&#10003;</span></button>`).join(''); };
+  b.addEventListener('click', (e) => { e.stopPropagation(); segarT(); m.classList.toggle('buka'); });
+  m.addEventListener('click', (e) => { const x = e.target.closest('button[data-t]'); if (!x) return; setTema(x.dataset.t); segarT(); m.classList.remove('buka'); });
+  document.addEventListener('click', (e) => { if (!m.contains(e.target)) m.classList.remove('buka'); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') m.classList.remove('buka'); });
+  /* latar dunia 3D ikut tema (benda 3D tetap; hanya langit-latar) */
+  const latar3D = () => { if (!window.KANTOR) return; const g = document.documentElement.dataset.tema === 'gelap', c = document.createElement('canvas'); c.width = 4; c.height = 256;
+    const x = c.getContext('2d'), gr = x.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, g ? '#24253a' : '#e3e5f6'); gr.addColorStop(1, g ? '#1a1a1a' : '#f5f5f5');
+    x.fillStyle = gr; x.fillRect(0, 0, 4, 256); const T = new window.KANTOR.THREE.CanvasTexture(c); T.colorSpace = window.KANTOR.THREE.SRGBColorSpace;
+    if (window.KANTOR.adegan.background && window.KANTOR.adegan.background.dispose) window.KANTOR.adegan.background.dispose(); window.KANTOR.adegan.background = T; };
+  addEventListener('ganti-tema', latar3D);
+  const tungguK = setInterval(() => { if (window.KANTOR) { clearInterval(tungguK); latar3D(); } }, 200);
+  segarT();
+}
+/* URUTAN DAFTAR CHAT (urutChat di master.js): ditahan selama kursor di atas daftar, diterapkan saat kursor keluar; pindah posisi = animasi geser
+   halus (FLIP lewat offsetTop, tidak terpengaruh gulir). Diperbarui tiap 3 dtk saat chat terbuka. */
+{ const daftar = document.getElementById('mSesi'); let posLama = {};
+  daftar.addEventListener('pointerenter', () => { URUT.tahan = true; });
+  daftar.addEventListener('pointerleave', () => { URUT.tahan = false; window.gambarSesi(); });
+  const ukur = () => { const o = {}; for (const b of daftar.querySelectorAll('.msc[data-nama]')) o[b.dataset.nama] = b.offsetTop; return o; };
+  new MutationObserver(() => {
+    const baru = ukur();
+    for (const b of daftar.querySelectorAll('.msc[data-nama]')) { const l = posLama[b.dataset.nama], d = l == null ? 0 : l - baru[b.dataset.nama];
+      if (Math.abs(d) > 2) b.animate([{ transform: `translateY(${d}px)` }, { transform: 'translateY(0)' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+    posLama = baru;
+  }).observe(daftar, { childList: true });
+  setInterval(() => { if (MCHAT.buka && !URUT.tahan) window.gambarSesi(); }, 3000);
+}
+/* =================== THUMBNAIL GAMBAR DI CHAT
+   Jalur gambar lokal di gelembung pesan (C:\... / ~/..., boleh di dalam `backtick`) -> thumbnail di bawah pesan, lewat /api/gambar (server 8820,
+   BACA SAJA, hanya folder Documents / .claude / Temp\claude, lihat server.py). Jalur yang tidak ada / ditolak: thumbnail dibuang diam-diam,
+   teksnya tetap. Klik = lightbox (lihat besar, salin jalur, buka di tab baru). =================== */
+const RE_GBR = /(?:[A-Za-z]:[\\/]|~[\\/])[^\n\r`"'<>|?*:]*?\.(?:png|jpe?g|webp|gif)(?![A-Za-z0-9])/gi;
+const urlGbr = (p) => '/api/gambar?p=' + encodeURIComponent(p);
+function pasangThumb(akar) {
+  for (const g of akar.querySelectorAll('.mg')) {
+    if (g.dataset.gbr === '1') continue; g.dataset.gbr = '1';
+    const jalur = [...new Set((g.innerText.match(RE_GBR) || []).map((s) => s.trim()))].slice(0, 8);
+    if (!jalur.length) continue;
+    const w = document.createElement('div'); w.className = 'thumbGbr';
+    for (const p of jalur) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'thumb'; b.title = p + '\n(klik untuk melihat besar)';
+      const im = new Image(); im.alt = p.split(/[\\/]/).pop(); im.loading = 'lazy'; im.src = urlGbr(p);
+      b.classList.add('memuat');   // tak terlihat sampai gambar benar-benar termuat: jalur palsu / ditolak tidak pernah tampil sebagai kotak kosong
+      im.onload = () => b.classList.remove('memuat');
+      im.onerror = () => { b.remove(); if (!w.children.length) w.remove(); };
+      b.appendChild(im); b.addEventListener('click', () => bukaLightbox(p)); w.appendChild(b);
+    }
+    g.after(w);
+  }
+}
+const logChat = document.getElementById('mLog');
+new MutationObserver(() => pasangThumb(logChat)).observe(logChat, { childList: true, subtree: true }); pasangThumb(logChat);
+function bukaLightbox(p) {
+  let lb = document.getElementById('lightbox');
+  if (!lb) {
+    lb = document.createElement('div'); lb.id = 'lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', 'Lihat gambar');
+    lb.innerHTML = `<div class="lbIsi"><img alt=""><div class="lbBawah"><span class="lbJalur"></span><button type="button" class="lbSalin">Salin jalur</button>`
+      + `<button type="button" class="lbTab">Buka di tab baru</button><button type="button" class="lbTutup" aria-label="Tutup">&times;</button></div></div>`;
+    document.body.appendChild(lb);
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb || e.target.closest('.lbTutup')) { lb.classList.remove('buka'); return; }
+      if (e.target.closest('.lbSalin')) { navigator.clipboard?.writeText(lb.dataset.p).then(() => { const s = lb.querySelector('.lbSalin'); s.textContent = 'Tersalin'; setTimeout(() => { s.textContent = 'Salin jalur'; }, 1300); }).catch(() => {}); return; }
+      if (e.target.closest('.lbTab')) window.open(urlGbr(lb.dataset.p), '_blank', 'noopener');
+    });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('buka'); });
+  }
+  lb.dataset.p = p; lb.querySelector('img').src = urlGbr(p); lb.querySelector('.lbJalur').textContent = p; lb.classList.add('buka');
+}
+/* =================== JALUR FILE DI CHAT = TAUTAN
+   Jalur berkas lokal (C:\\..., ~\\..., Documents\\..., boleh di dalam `backtick`) jadi tautan ke /berkas (server.py: baca saja, dibatasi) di tab baru; tombol kecil di sebelahnya = salin jalur.
+   Jenis lain (folder, kode, GLB) tetap klik = salin. =================== */
+const EXT_BERKAS = 'pdf|png|jpe?g|webp|gif|bmp|mp4|webm|mov|mp3|wav|m4a|ogg|html?|txt|md|log|csv|srt|vtt';
+const RE_BERKAS = new RegExp('(?<![\\w\\\\/:.])(?:[A-Za-z]:[\\\\/]|~[\\\\/]|Documents[\\\\/])[^\\n\\r`"\'<>|?*:]*?\\.(?:' + EXT_BERKAS + ')(?![A-Za-z0-9\\\\/]|\\.(?:' + EXT_BERKAS + ')\\b)', 'gi');
+const urlBerkas = (p) => '/berkas?jalur=' + encodeURIComponent(p);
+function buatTautan(p, isi) { const s = document.createElement('span'), a = document.createElement('a'), b = document.createElement('button'); s.className = 'berkas';
+  a.href = urlBerkas(p); a.target = '_blank'; a.rel = 'noopener'; a.title = 'Buka di tab baru: ' + p; a.append(isi);
+  b.type = 'button'; b.className = 'mcopy salinJalur'; b.dataset.salin = p; b.title = 'Salin jalur'; b.setAttribute('aria-label', 'Salin jalur ' + p); b.innerHTML = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M3.5 10.5h-.4A1.1 1.1 0 0 1 2 9.4V3.1A1.1 1.1 0 0 1 3.1 2h6.3a1.1 1.1 0 0 1 1.1 1.1v.4"/></svg>';
+  s.append(a, b); return s; }
+function pasangTautan(akar) {
+  for (const g of akar.querySelectorAll('.mg')) { if (g.dataset.berkas === '1') continue; g.dataset.berkas = '1';
+    for (const c of g.querySelectorAll('.mcopy[data-salin]')) { const p = c.dataset.salin.trim(), m = p.match(RE_BERKAS); if (!m || m[0] !== p) continue; const isi = document.createElement(c.tagName === 'CODE' ? 'code' : 'span'); isi.append(...c.childNodes); c.replaceWith(buatTautan(p, isi)); }
+    const w = document.createTreeWalker(g, NodeFilter.SHOW_TEXT), teks = []; while (w.nextNode()) if (!w.currentNode.parentElement.closest('a, button, .mcopy')) teks.push(w.currentNode);
+    for (const t of teks) { const s = t.data, f = document.createDocumentFragment(); let i = 0; for (const m of s.matchAll(RE_BERKAS)) { f.append(s.slice(i, m.index), buatTautan(m[0], m[0])); i = m.index + m[0].length; } if (i) { f.append(s.slice(i)); t.replaceWith(f); } } }
+}
+fetch('/berkas?jalur=').then((r) => { if (!(r.headers.get('Content-Type') || '').startsWith('text/plain')) return;   // server lama yang belum dimulai ulang: biarkan klik = salin
+  new MutationObserver(() => pasangTautan(logChat)).observe(logChat, { childList: true, subtree: true }); pasangTautan(logChat); }).catch(() => {});
+segarAkt();
+</script>
+</body>
+</html>

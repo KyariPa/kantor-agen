@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/pasang.py\" --diam",
+            "timeout": 120,
+            "statusMessage": "Kantor Agen: cek + pasang kebutuhan..."
+          }
+        ]
+      }
+    ]
+  }
+}

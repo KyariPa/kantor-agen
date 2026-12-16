@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+server.log
+server.pid
+# data pribadi tiap komputer: catatan bersama + riwayat chat tinggal di ~/.claude, tidak pernah di repo
+catatan-bersama*.md
+riwayat.jsonl
+sesi.json
+# pengaturan pribadi (contoh: induk.contoh.json)
+induk.json
+avatar/pribadi/
+.claude/settings.local.json
+vendor/three/**/*.unduh
+uji/hasil/
+_cadangan_*
