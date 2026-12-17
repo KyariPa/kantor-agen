@@ -10,6 +10,7 @@ Kantor 3D di browser untuk semua sesi Claude Code di komputermu. Tiap sesi jadi 
 
 - **Melihat semua sesi sekaligus:** siapa yang bekerja, apa yang dikerjakan, dan siapa yang menunggu.
 - **Chat lewat CEO.** CEO adalah Chat Master, sesi Claude yang merapikan permintaanmu, meneruskannya ke sesi yang tepat, lalu merangkum jawabannya.
+- **Panel chat di samping kantor,** bisa disembunyikan dan diatur lebarnya.
 - **Chat per sesi,** lengkap dengan riwayatnya. Mode kilat mengirim pesanmu apa adanya.
 - **Lead dan fork.** Sesi yang punya fork mendapat ruang tim sendiri. Fork dihubungi lewat Lead-nya.
 - **Perlu jawabanmu.** Pertanyaan dan dialog izin dari semua sesi terkumpul di satu daftar, dengan tombol untuk membuka sesinya.
@@ -50,6 +51,7 @@ Lalu buka http://localhost:8820/. Langkah lengkap, pengaturan, dan solusi kendal
 - Semua berjalan di komputermu. Server hanya mendengar di `localhost`, dan transkrip Claude Code hanya dibaca.
 - Repo ini tidak membawa catatan atau riwayat siapa pun; tiap pemasangan mulai dari kosong.
 - Melihat kantor tidak memakai kuota. Yang memakai kuota akun Claude-mu: Chat Master (bawaan Opus), mode kilat, saran balasan, dan label ringkasan (Haiku). [Cara menghematnya](PANDUAN_PASANG.md#pengaturan-opsional).
+- Yang dipakai adalah akun Claude di komputer itu. Kalau variabel `ANTHROPIC_API_KEY` terpasang, Claude Code mendahulukannya, jadi pemakaian masuk ke API key itu dan bukan ke kuota langganan.
 - Kantor membaca format data internal Claude Code, yang bisa berubah di versi mendatang.
 
 ## Dokumen

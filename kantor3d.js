@@ -459,12 +459,12 @@ segarkan(); setInterval(segarkan, 3000);
 
 // ---------- UKURAN + PUTARAN ----------
 function ukur() {
-  const w = wadah.clientWidth || innerWidth, h = wadah.clientHeight || innerHeight, a = w / h, s = 11.5;
+  const w = wadah.clientWidth || innerWidth, h = wadah.clientHeight || innerHeight, a = w / h, s = Math.min(20, Math.max(11.5, 14.6 / a));   // 14,6 m = setengah lebar kantor di layar: dunia yang menyempit (panel kanan) tetap memuat seluruh kantor
   kamera.left = -s * a; kamera.right = s * a; kamera.top = s; kamera.bottom = -s; kamera.updateProjectionMatrix();
   renderer.setSize(w, h); label.setSize(w, h);
 }
 addEventListener('resize', ukur); ukur();
 (function putar() { requestAnimationFrame(putar); kontrol.update(); for (const f of DETAK) f(performance.now() / 1000); renderer.render(adegan, kamera); label.render(adegan, kamera); })();
 
-window.KANTOR = { resepsionis: RESEP, isiProp: () => { propLepas = true; susunProp(); }, THREE, adegan, akar, kamera, kontrol, open: OPEN, aturDinding, kotak, silinder, bahan, DETAK,
+window.KANTOR = { ukur, resepsionis: RESEP, isiProp: () => { propLepas = true; susunProp(); }, THREE, adegan, akar, kamera, kontrol, open: OPEN, aturDinding, kotak, silinder, bahan, DETAK,
   ruang: () => RUANG_KINI, head: () => HEAD, agen: () => AGEN, kursiTim: KURSI_TIM, kursiOpen: KURSI_OPEN, kursiQA: KURSI_QA, kursiRapat: KURSI_RAPAT, rapat: () => RAPAT, cariRapat, namaQA, SAYAP, SAYAP_Z, wadah, papan: () => gPapan.children, penghalang, versi: () => VERSI, pintuMasuk: { x: 12, z: D + 0.2 }, bangunRuang, cariHead, ruangTim, ruangTetap, RUANG_TETAP, RUANG_QA, RUANG_RAPAT };

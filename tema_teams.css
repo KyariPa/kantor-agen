@@ -198,12 +198,18 @@ html[data-tema="gelap"] #bKeBawah .bdgBawah { border-color: #1f1f1f; color: #141
 #bGelembung .gBdg { position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; border: 2px solid var(--tm-latar); background: var(--tm-sibuk); color: #fff; font: 700 11px/18px var(--tm-font); text-align: center; }
 #bGelembung .gBdg:empty { display: none; }
 body.modeChat #bGelembung { display: none; }
-body.modeGelembung #bGelembung .gIsi, body.modeGelembung #bGelembung .gSt, body.modeGelembung #bGelembung .gBdg { display: none; }
-body.modeGelembung #bGelembung .gTutup { display: block; }
+body.modeGelembung #bGelembung { display: none; }
 #master .gelAlat { display: none; }
-body.modeGelembung #master { left: auto !important; top: auto !important; right: 20px !important; bottom: 88px !important; width: min(390px, calc(100vw - 88px)) !important; height: min(580px, calc(100vh - 152px)) !important;
-  min-width: 0 !important; min-height: 0 !important; max-width: none !important; max-height: none !important; border: 1px solid var(--tm-garis) !important; border-radius: 12px !important; overflow: hidden !important;
-  box-shadow: 0 14px 40px rgba(0,0,0,.28) !important; transform-origin: 100% 100%; }
+/* PANEL KANAN TETAP: chat CEO menempel di kanan setinggi layar, kantor menyempit di
+   sebelahnya. Sembunyikan = tombol di kepala panel / Esc -> kantor lebar penuh + tombol bulat kanan bawah untuk memunculkan lagi. Lebar diseret dari tepi kiri (--lbr-kanan, diingat). */
+body.modeGelembung #master { left: auto !important; top: 48px !important; right: 0 !important; bottom: 0 !important; width: min(var(--lbr-kanan, 390px), calc(100vw - 68px)) !important; height: auto !important;
+  min-width: 0 !important; min-height: 0 !important; max-width: none !important; max-height: none !important; border: 0 !important; border-left: 1px solid var(--tm-garis) !important; border-radius: 0 !important; overflow: hidden !important;
+  box-shadow: none !important; animation: none !important; }
+#master .tarikKanan { display: none; }
+body.modeGelembung #master .tarikKanan { display: block; position: absolute; left: 0; top: 0; bottom: 0; width: 7px; z-index: 5; cursor: ew-resize; touch-action: none; }
+#master .tarikKanan:hover, #master .tarikKanan:focus-visible, body.tarikPanel #master .tarikKanan { background: var(--tm-ungu); opacity: .55; outline: none; }
+body.tarikPanel { user-select: none; cursor: ew-resize; }
+@media (min-width: 1000px) { body.modeGelembung #dunia { right: var(--lbr-kanan, 390px); } body.modeGelembung #alatDunia { right: calc(var(--lbr-kanan, 390px) + 16px); } }   /* layar sempit: panel menutupi sebagian kantor */
 body.modeGelembung #master .mjudul, body.modeGelembung #master .mrel, body.modeGelembung #master .mrz, body.modeGelembung #master .mkiri, body.modeGelembung #master #mTab { display: none !important; }
 body.modeGelembung #master .mhead { padding: 10px 112px 10px 14px !important; border-bottom: 1px solid var(--tm-garis); }
 body.modeGelembung #master #mLog { padding: 12px !important; }
@@ -217,7 +223,6 @@ body.modeGelembung #master .gelAlat { display: flex; gap: 2px; position: absolut
 body.modeGelembung #master .mkanan > #mMenu { right: 72px; top: 10px; }
 html[data-tema="gelap"] #bGelembung { background: var(--tm-ungu); color: #141414; box-shadow: 0 6px 18px rgba(0,0,0,.6); }
 html[data-tema="gelap"] #bGelembung .gBdg { color: #141414; }
-html[data-tema="gelap"] body.modeGelembung #master { box-shadow: 0 14px 40px rgba(0,0,0,.7) !important; }
 @media (prefers-reduced-motion: reduce) { #bGelembung { transition: none; } }
 /* jalur file di chat = tautan + tombol salin kecil */
 .mg .berkas a { color: var(--tm-ungu); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; } .mg .berkas a code { color: inherit; }

@@ -52,6 +52,13 @@ Satu proses `claude -p` dengan stream-json yang dibiarkan terbuka. Alatnya dibat
 - **Mode kilat** (`Kurir`): proses Haiku yang hanya boleh memakai SendMessage meneruskan pesan persis seperti yang diketik. Isinya dicocokkan, dan panel memberi peringatan kalau berbeda.
 - **Saran balasan** dan **label ringkasan** memakai Haiku tanpa alat. Label hanya dibuat untuk sesi yang sedang bekerja, paling banyak 40 kali per jam.
 
+### Dua tampilan chat
+
+Keduanya memakai elemen `#master` yang sama (`index.html`, `tema_teams.css`).
+
+- **Panel kanan** (`body.modeGelembung`): chat CEO di samping kantor. Dibuka lewat foto CEO bulat di kanan bawah, disembunyikan lewat tombol di kepala panel atau Esc. Lebarnya diseret dari tepi kiri (`--lbr-kanan`), dan `ukur()` di `kantor3d.js` menjaga seluruh kantor tetap terlihat.
+- **Penuh** (`body.modeChat`): tombol Chat di rel kiri, dengan daftar semua Lead.
+
 ### Perlu jawabanmu
 
 `api_perlu()` menggabungkan tiga sumber: dialog yang sedang terbuka (registry `waiting`), pertanyaan di akhir jawaban sesi yang menunggu (dicocokkan dengan pola kata), dan alat yang belum selesai lebih dari 90 detik. Panel hanya memberi tahu dan membuka sesinya. Jawaban izin tetap diberikan user di sesi itu.
